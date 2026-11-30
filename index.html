@@ -664,6 +664,7 @@ const ART={},ALB={},AIMG={};
 const mainArtist=a=>String(a||'').split(/\s*(?:,|&|\bfeat\.?|\bft\.?|\sx\s|\swith\s)\s*/i)[0].trim()||String(a||'');
 function goArtist(id){const s=S(id);if(!s)return;const n=mainArtist(s.itA||s.artist);if(!n)return;if(FULL)closeFull();haptic();go('artist',n)}
 async function itGet(q){const r=await fetch('https://itunes.apple.com/'+q);return(await r.json()).results||[]}
+const ownArt=(r,n)=>r.find(x=>norm(x.artistName)===norm(n)&&!x.collectionArtistName)||r.find(x=>artMatch(x,n)&&!x.collectionArtistName)||r.find(x=>artMatch(x,n));
 const artMatch=(x,name)=>{const a=norm(x.artistName),n=norm(name);return a===n||a.startsWith(n+' ')||a.includes(n)};
 function itSong(x){const ex=Object.values(D.songs).find(s=>s.itId===x.trackId);if(ex)return ex.id;const id='it:'+x.trackId;
   if(!S(id))TMP[id]={id,title:x.trackName,artist:x.artistName,vibes:[],cover:(x.artworkUrl100||'').replace(/\d+x\d+bb/,'600x600bb')||null,itA:x.artistName,itT:x.trackName,itId:x.trackId};return id}
@@ -673,7 +674,7 @@ async function artistData(name){if(ART[name])return ART[name];
   if(so.length<5){try{let[s2,a2]=await q('&country=rs');s2=s2.filter(x=>artMatch(x,name));if(s2.length>so.length){so=s2;al=a2.filter(x=>artMatch(x,name))}}catch(e){}}
   const seen=new Set(),songs=[];for(const x of so){const k=norm(x.trackName.replace(/\s*[\(\[].*$/,''));if(seen.has(k)||(VER.test(x.trackName)&&so.length>15))continue;seen.add(k);songs.push(x);if(songs.length>=12)break}
   const sa=new Set(),albums=[];for(const x of al.sort((a,b)=>(b.trackCount>3)-(a.trackCount>3)||String(b.releaseDate).localeCompare(a.releaseDate))){const k=norm(x.collectionName.replace(/\s*[\(\[-].*$/,''));if(sa.has(k))continue;sa.add(k);albums.push(x);if(albums.length>=12)break}
-  const img=(songs[0]||albums[0])?.artworkUrl100?.replace(/\d+x\d+bb/,'800x800bb')||null;
+  const img=(ownArt(so,name)||albums[0])?.artworkUrl100?.replace(/\d+x\d+bb/,'800x800bb')||null;
   return ART[name]={songs:songs.map(itSong),albums,img,genre:(songs[0]||albums[0])?.primaryGenreName||'',name:(songs[0]||albums[0])?.artistName||name}}
 async function artistAI(name){const c=D.artists[name];if(c&&c.bio)return c;if(!D.settings.gemini)return null;
   const j=await gemini(`Napiši kratak opis muzičkog izvođača "${name}" na srpskom jeziku (latinica), 2–3 rečenice: odakle je, žanr i po čemu je najpoznatiji. Ako nisi siguran ko je, reci to kratko i ne izmišljaj. Zatim navedi 8 sličnih izvođača (stvarnih). Vrati samo JSON {"bio":"...","similar":["..."]}.`);
@@ -694,7 +695,7 @@ function artistV(name){const d=ART[name];
   setTimeout(()=>fillAI(name),50);return o}
 function simHTML(list){setTimeout(()=>list.forEach((n,k)=>setTimeout(()=>artImg(n),k*250)),100);
   return`<h2>Slični izvođači</h2><div class="hs">${list.map((n,i)=>`<button class="card acard" style="--i:${Math.min(i,6)}" onclick="go('artist',this.dataset.n)" data-n="${esc(n)}"><img data-a="${esc(n)}" src="${AIMG[n]||PH}" alt=""><div class="t">${esc(n)}</div><div class="s">Izvođač</div></button>`).join('')}</div>`}
-async function artImg(n){if(AIMG[n]===undefined){try{const r=await itGet(`search?entity=song&attribute=artistTerm&limit=3&term=${enc(n)}`);AIMG[n]=r[0]?r[0].artworkUrl100.replace(/\d+x\d+bb/,'300x300bb'):PH}catch(e){return}}
+async function artImg(n){if(AIMG[n]===undefined){try{const r=await itGet(`search?entity=song&attribute=artistTerm&limit=15&term=${enc(n)}`);const x=ownArt(r,n);AIMG[n]=x?x.artworkUrl100.replace(/\d+x\d+bb/,'300x300bb'):PH}catch(e){return}}
   document.querySelectorAll('img[data-a]').forEach(im=>{if(im.dataset.a===n)im.src=AIMG[n]})}
 async function fillAI(name){const c=D.artists[name];if(c&&c.bio)return;try{const ai=await artistAI(name);if(!ai||V.n!=='artist'||V.a!==name)return;
   const b=$('#abio');if(b){b.innerHTML=esc(ai.bio)+'<div class="aitag">'+I('sparkle')+'Opis napisao AI</div>';b.classList.add('fadein')}const w=$('#asimW');if(w&&ai.similar.length){w.innerHTML=simHTML(ai.similar);w.classList.add('fadein')}}
