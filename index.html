@@ -19,10 +19,10 @@ h2{font-size:21px;font-weight:700;letter-spacing:-.3px;margin:28px 0 12px}
 .row{display:flex;align-items:center;gap:10px}
 .between{justify-content:space-between}
 .vibes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.vibe{border-radius:16px;padding:14px;height:116px;text-align:left;font-weight:800;font-size:19px;letter-spacing:-.3px;background-size:220% 220%;animation:grad 9s ease infinite;box-shadow:0 8px 22px #0006}
-.vibe small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-top:4px}
+.vibe{border-radius:8px;padding:14px;height:108px;text-align:left;font-weight:700;font-size:18px;letter-spacing:-.2px}
+.vibe small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-top:4px;max-width:58%;line-height:1.3}
 .song{display:flex;align-items:center;gap:12px;padding:7px 0}
-.song img{width:48px;height:48px;border-radius:4px;object-fit:cover;background:#333;flex:none}
+.song img{width:48px;height:48px;border-radius:2px;object-fit:cover;background:#333;flex:none}
 .meta{flex:1;min-width:0}
 .t{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
@@ -33,109 +33,106 @@ h2{font-size:21px;font-weight:700;letter-spacing:-.3px;margin:28px 0 12px}
 .search{width:100%;padding:12px 14px;border-radius:8px;border:0;background:#fff;color:#000;font-size:16px}
 .btn{background:var(--acc);color:#000;font-weight:700;border-radius:999px;padding:10px 22px}
 .btn2{border:1px solid #777;border-radius:999px;padding:8px 14px;font-size:14px}
-.tile{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:6px;margin-bottom:8px;width:100%;text-align:left;overflow:hidden}
+.tile{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:4px;margin-bottom:8px;width:100%;text-align:left;overflow:hidden}
 .tile .cov{width:56px;height:56px;display:grid;place-items:center;font-size:22px;flex:none}
 .muted{color:var(--sub);font-size:14px;line-height:1.5}
 nav{position:fixed;left:0;right:0;bottom:0;background:rgba(14,14,14,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-top:.5px solid #ffffff1f;padding:8px 0 calc(6px + var(--sb));display:flex;justify-content:space-around;z-index:20}
 nav button{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--sub);gap:3px;min-width:70px}
 nav svg{width:24px;height:24px;fill:currentColor}
 nav button.on{color:#fff}
-#mini{position:fixed;left:8px;right:8px;bottom:calc(64px + var(--sb));box-shadow:0 8px 24px #0008;background:#3b3030;animation:miniUp .35s cubic-bezier(.32,.72,0,1);border-radius:8px;display:none;z-index:21;overflow:hidden;max-width:624px;margin:0 auto;touch-action:none;transition:background-color .8s ease}
+#mini{position:fixed;left:8px;right:8px;bottom:calc(64px + var(--sb));background:#3b3030;animation:miniUp .2s ease-out;border-radius:6px;display:none;z-index:21;overflow:hidden;max-width:624px;margin:0 auto;touch-action:none;transition:background-color .6s ease}
 #mini,#artWrap{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #miniIn{display:flex;align-items:center;gap:10px;padding:6px 6px 8px 8px}
 #mini img{width:40px;height:40px;border-radius:4px;object-fit:cover}
 #mini .bar{position:absolute;left:8px;right:8px;bottom:0;height:2px;background:#ffffff40}
 #mini .bar i{display:block;height:100%;background:#fff;width:0}
 #full{position:fixed;inset:0;overscroll-behavior:contain;background-color:#333;background-image:linear-gradient(rgba(0,0,0,.08) 0,#121212 600px);background-attachment:local;z-index:30;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  transform:translateY(100%);visibility:hidden;transition:transform .42s cubic-bezier(.32,.72,0,1),visibility 0s .42s,background-color .8s ease}
-#full.open{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.32,.72,0,1),visibility 0s,background-color .8s ease}
-#fT,#fA{transition:opacity .25s,transform .25s}#fT.swap,#fA.swap{opacity:0;transform:translateY(6px)}
-#aCur{transition:transform .45s cubic-bezier(.32,.72,0,1)}body.paused #aCur{transform:scale(.94)}
+  transform:translateY(100%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s,background-color .6s ease}
+#full.open{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s,background-color .6s ease}
+#fT,#fA{transition:opacity .2s ease}#fT.swap,#fA.swap{opacity:0}
+#aCur{transition:transform .35s ease}body.paused #aCur{transform:scale(.97)}
 #fullIn{max-width:520px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 22px calc(30px + var(--sb))}
 #artWrap{margin:22px -8px 22px;overflow:hidden;touch-action:pan-y;position:relative}
 #artTrack{display:flex;width:300%;transform:translateX(-33.3333%)}
 .slide{width:33.3333%;padding:0 8px}
-.slide img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#282828;box-shadow:0 8px 30px #0009;display:block;pointer-events:none;-webkit-user-drag:none}
+.slide img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#282828;box-shadow:0 8px 24px #0006;display:block;pointer-events:none;-webkit-user-drag:none}
 .slide img.empty{visibility:hidden}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin-top:12px;--p:0%}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,#fff var(--p),#ffffff4d var(--p))}
 input[type=range]:active::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--acc) var(--p),#ffffff4d var(--p))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;margin-top:-4px;transition:transform .15s}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.4)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;margin-top:-4px;transition:transform .15s ease}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
 input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#ffffff4d}input[type=range]::-moz-range-progress{height:4px;background:#fff}input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
 .ctrls{display:flex;align-items:center;justify-content:space-between;margin:8px 0}
 .play{width:64px;height:64px;border-radius:50%;background:#fff;color:#000;font-size:24px;display:grid;place-items:center}
 .big{font-size:28px;color:#fff}
 .time{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
-.lyr{border-radius:12px;margin-top:22px;padding:16px;background:#ffffff1a}
+.lyr{border-radius:8px;margin-top:22px;padding:16px;background:#ffffff1a}
 .lyrH{font-weight:700;font-size:16px;margin-bottom:10px}
 #lyrBody{max-height:380px;overflow-y:auto;font-size:21px;font-weight:700;line-height:1.45;scroll-behavior:smooth}
-#lyrBody .ln{color:#00000080;margin:6px 0;cursor:pointer;transition:color .35s}
+#lyrBody .ln{color:#00000080;margin:6px 0;cursor:pointer;transition:color .3s ease}
 #lyrBody .ln.past{color:#ffffffb3}
 #lyrBody .ln.on{color:#fff}
-.lyr{transition:background-color .8s ease}
+.lyr{transition:background-color .6s ease}
 #lyrBody .plain{white-space:pre-wrap;font-size:17px;color:#fff}
-#sheet{position:fixed;inset:0;background:#0000;z-index:40;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;transition:background .3s,visibility 0s .35s}
-#sheet.open{background:#000b;visibility:visible;transition:background .3s,visibility 0s}
-#sheet .box{background:rgba(40,40,40,.92);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + var(--sb));max-height:82vh;overflow:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .35s cubic-bezier(.32,.72,0,1)}
+#sheet{position:fixed;inset:0;background:#0000;z-index:40;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;transition:background .25s ease,visibility 0s .28s}
+#sheet.open{background:#000a;visibility:visible;transition:background .25s ease,visibility 0s}
+#sheet .box{background:rgba(40,40,40,.92);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);width:100%;max-width:640px;border-radius:12px 12px 0 0;padding:16px 16px calc(16px + var(--sb));max-height:82vh;overflow:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 #sheet.open .box{transform:none}
 .opt{display:block;width:100%;text-align:left;padding:14px 4px;font-size:16px;border-bottom:1px solid #383838}
-.chip{display:inline-block;padding:7px 12px;border-radius:999px;background:#3a3a3a;margin:4px 6px 4px 0;font-size:14px}
+.chip{display:inline-block;padding:7px 12px;border-radius:999px;background:#2a2a2a;margin:4px 6px 4px 0;font-size:14px}
 .chip.on{background:var(--acc);color:#000}
 #ytwrap{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:35;border-radius:8px;overflow:hidden}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + var(--sb));background:#fff;color:#000;padding:10px 16px;border-radius:8px;font-size:14px;z-index:50;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,12px) scale(.96);transition:opacity .25s,transform .3s cubic-bezier(.32,.72,0,1);box-shadow:0 6px 20px #0007}
-#toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#toast{position:fixed;left:8px;right:8px;margin:0 auto;max-width:624px;bottom:calc(132px + var(--sb));background:#fff;color:#000;padding:12px 16px;border-radius:6px;font-size:14px;font-weight:500;line-height:1.35;z-index:50;text-align:left;opacity:0;pointer-events:none;transition:opacity .2s ease}
+#toast.show{opacity:1}
 .field{margin-bottom:14px}
+.dlgI{width:100%;padding:12px;border-radius:4px;border:1px solid #555;background:#1a1a1a;color:#fff;font-size:16px;margin-top:4px}.dlgI:focus{outline:none;border-color:#fff}
+.dlgB{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}.btn.red{background:#f15e6c;color:#000}
 .field label{display:block;font-size:13px;color:var(--sub);margin-bottom:6px}
 .field input{width:100%;padding:11px;border-radius:6px;border:1px solid #444;background:#1a1a1a;color:#fff;font-size:16px}
-/* ---- animacije ---- */
-/* iOS opruga: pritisak brzo, otpuštanje sa odskokom */
-.ib,.btn,.btn2,.vibe,.tile,.play,.chip,.opt,nav button,.card,.daily,.pbtn,.gear{transition:transform .55s cubic-bezier(.34,1.56,.64,1),background-color .2s,color .2s,opacity .2s}
-.ib:active,.btn:active,.btn2:active,.chip:active,nav button:active,.pbtn:active,.gear:active{transform:scale(.86);transition-duration:.1s}
-.vibe:active,.tile:active,.card:active,.daily:active{transform:scale(.95);transition-duration:.12s}.play:active{transform:scale(.88);transition-duration:.1s}
-.song{border-radius:6px;transition:background-color .15s}.song:active{background:#ffffff12}
-.vibe{position:relative;overflow:hidden}.vibe .em{position:absolute;right:10px;bottom:4px;font-size:46px;transform:rotate(12deg);animation:float 4.5s ease-in-out infinite;filter:drop-shadow(0 6px 10px #0007)}
-@keyframes grad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes float{50%{transform:rotate(3deg) translateY(-7px)}}
-.vin{animation:vin .35s cubic-bezier(.2,.8,.2,1)}@keyframes vin{from{opacity:0;transform:translateY(10px)}}
-.push{animation:push .4s cubic-bezier(.32,.72,0,1)}@keyframes push{from{opacity:0;transform:translateX(36px)}}
-.pop2{animation:pop2 .4s cubic-bezier(.32,.72,0,1)}@keyframes pop2{from{opacity:0;transform:translateX(-36px)}}
-.vin .sec{animation:rin .55s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--i,0)*70ms)}
-.vin .hs .card{animation:cin .55s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--i,0)*45ms + var(--d,0ms))}@keyframes cin{from{opacity:0;transform:translateX(24px) scale(.96)}}
-.vin .song{animation:rin .4s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--i,0)*28ms)}@keyframes rin{from{opacity:0;transform:translateY(8px)}}
-.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
-.shake{animation:shake .35s}@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
-@keyframes miniUp{from{transform:translateY(130%);opacity:0}}
-img.fade{opacity:0;transition:opacity .35s}img.fade.ld{opacity:1}
+/* ---- animacije: mirno, kao Spotify — bez opruga i odskoka ---- */
+/* dodir: element samo kratko potamni */
+.ib,.btn,.btn2,.vibe,.tile,.play,.chip,.opt,nav button,.card,.daily,.pbtn,.gear{transition:opacity .2s ease,background-color .2s ease,color .2s ease}
+.ib:active,.btn2:active,.chip:active,nav button:active,.gear:active,.opt:active,.tile:active,.card:active,.vibe:active,.daily:active{opacity:.6;transition-duration:.08s}
+.btn:active,.pbtn:active,.play:active{opacity:.8;transition-duration:.08s}
+.song{border-radius:4px;transition:background-color .15s ease}.song:active{background:#ffffff12}
+.vibe{position:relative;overflow:hidden}
+/* promena ekrana: kratak fade celog ekrana odjednom */
+.vin,.push,.pop2{animation:vin .15s ease-out}@keyframes vin{from{opacity:0}}
+.shake{animation:shake .3s ease-in-out}@keyframes shake{25%,75%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+@keyframes miniUp{from{transform:translateY(8px);opacity:0}}
+img.fade{opacity:0;transition:opacity .2s ease}img.fade.ld{opacity:1}
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-right:6px;vertical-align:-1px}
 .eq i{width:3px;background:var(--acc);border-radius:1px;animation:eq .9s infinite ease-in-out}.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
-@keyframes eq{0%,100%{height:3px}50%{height:12px}}body.paused .eq i{animation-play-state:paused}
-.sk{display:flex;gap:12px;align-items:center;padding:7px 0}.sk b{display:block;border-radius:4px;background:linear-gradient(90deg,#242424 25%,#333 50%,#242424 75%);background-size:200% 100%;animation:shim 1.2s infinite linear}
-@keyframes shim{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}body.paused .eq i{animation:none;height:3px}
+.sk{display:flex;gap:12px;align-items:center;padding:7px 0}.sk b{display:block;border-radius:4px;background:#242424;animation:skp 1.4s ease-in-out infinite}
+@keyframes skp{50%{opacity:.55}}
 /* ---- iOS detalji ---- */
 #topbar{position:fixed;left:0;right:0;top:0;z-index:15;padding:env(safe-area-inset-top) 0 0;height:calc(46px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;
   background:rgba(18,18,18,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-bottom:.5px solid #ffffff1f;opacity:0;pointer-events:none;transition:opacity .25s}
 #topbar.show{opacity:1}
 #tbB{position:absolute;left:6px;bottom:4px;color:#fff;pointer-events:none;opacity:0;transition:opacity .2s}#topbar.show #tbB.v{pointer-events:auto;opacity:1}
-#topbar span{transform:translateY(6px);transition:transform .3s cubic-bezier(.32,.72,0,1);max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#topbar.show span{transform:none}
-.gear{width:36px;height:36px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;font-size:18px;color:#fff}
+#topbar span{max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gear{width:36px;height:36px;border-radius:50%;background:transparent;display:grid;place-items:center;font-size:18px;color:#fff}
 .hs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .hs::-webkit-scrollbar{display:none}
 .card{flex:none;width:142px;text-align:left;scroll-snap-align:start}
-.card img,.card .cov{width:142px;height:142px;border-radius:10px;object-fit:cover;background:#282828;display:block;box-shadow:0 6px 16px #0006;-webkit-touch-callout:none;-webkit-user-drag:none}
+.card img,.card .cov{width:142px;height:142px;border-radius:4px;object-fit:cover;background:#282828;display:block;-webkit-touch-callout:none;-webkit-user-drag:none}
 .card .cov{display:grid;place-items:center;font-size:44px}
-.card .t{font-size:14px;font-weight:600;margin-top:8px}.card .s{font-size:12.5px}
+.card .t{font-size:14px;font-weight:500;margin-top:8px}.card .s{font-size:12.5px}
 .card.playing .t{color:var(--acc)}
-.daily{position:relative;display:flex;gap:14px;align-items:center;width:100%;text-align:left;border-radius:18px;padding:14px;background:linear-gradient(135deg,#2c2c2c,#181818);overflow:hidden;box-shadow:0 10px 28px #0007;transition-property:transform,background-color}
-.daily::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,#ffffff14 50%,transparent 70%);background-size:250% 100%;animation:shine 5s ease-in-out infinite}
-@keyframes shine{0%,60%{background-position:150% 0}100%{background-position:-100% 0}}
-.coll{display:grid;grid-template-columns:1fr 1fr;width:104px;height:104px;border-radius:10px;overflow:hidden;flex:none;box-shadow:0 6px 18px #0008;background:#333}
-.coll img{width:52px;height:52px;object-fit:cover;display:block}
-.dm{flex:1;min-width:0;position:relative}.dm small{font-size:11px;font-weight:700;letter-spacing:1px;opacity:.75}.dm b{display:block;font-size:22px;letter-spacing:-.4px;margin:3px 0 4px}
+.daily{position:relative;display:flex;gap:14px;align-items:center;width:100%;text-align:left;border-radius:8px;padding:12px;background:linear-gradient(135deg,#2c2c2c,#181818);overflow:hidden}
+.daily::before{content:'';position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(110deg,transparent 20%,#ffffff0d 50%,transparent 80%);transform:translateX(-120%);animation:shine 9s ease-in-out infinite;pointer-events:none;will-change:transform}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(260%)}}
+.coll{display:grid;grid-template-columns:1fr 1fr;width:96px;height:96px;border-radius:4px;overflow:hidden;flex:none;background:#333}
+.coll.one{display:block}.coll.one img{width:96px;height:96px}
+.coll img{width:48px;height:48px;object-fit:cover;display:block}
+.dm{flex:1;min-width:0;position:relative}.dm small{font-size:11px;font-weight:700;letter-spacing:.8px;opacity:.7}.dm b{display:block;font-size:20px;font-weight:700;letter-spacing:-.3px;margin:3px 0 4px}
 .dm span{font-size:13px;color:#ffffffbf;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pbtn{position:relative;width:50px;height:50px;border-radius:50%;background:var(--acc);color:#000;display:grid;place-items:center;font-size:18px;flex:none;box-shadow:0 6px 16px #0007}
+.pbtn{position:relative;width:48px;height:48px;border-radius:50%;background:var(--acc);color:#000;display:grid;place-items:center;font-size:18px;flex:none}
 .grab{width:38px;height:5px;border-radius:3px;background:#ffffff55;margin:0 auto 12px}
 #full .grab{margin:2px auto 0}
-.lp-hold{transform:scale(.94)!important;transition:transform .45s ease!important}
+.lp-hold{opacity:.6!important;transition:opacity .3s ease!important}
 body.drag #full{transition:none!important}
 /* ---- ikonice ---- */
 .ic{width:22px;height:22px;display:block;flex:none;overflow:visible}
@@ -144,27 +141,26 @@ body.drag #full{transition:none!important}
 .ibtn{display:inline-flex;align-items:center;gap:7px}.ibtn .ic{width:17px;height:17px}.btn.ibtn .ic{width:16px;height:16px}
 .opt{display:flex;align-items:center;gap:14px}.opt .ic{width:22px;height:22px;color:#d6d6d6}.opt .ic.grn{color:var(--acc)}
 .gear .ic{width:20px;height:20px}.pbtn .ic{width:20px;height:20px;margin-left:2px}.big2{width:44px!important;height:44px!important}
-.ib.on .hrt{animation:hfill .45s cubic-bezier(.3,1.6,.5,1)}@keyframes hfill{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
-.pp{position:relative;display:block;width:24px;height:24px}.pp .ic{position:absolute;inset:0;width:100%;height:100%;transition:transform .32s cubic-bezier(.34,1.56,.64,1),opacity .2s}
-.pp .p1{margin-left:1.5px}.pp .p2{opacity:0;transform:scale(.4) rotate(-90deg)}
-.isp .pp .p1{opacity:0;transform:scale(.4) rotate(90deg)}.isp .pp .p2{opacity:1;transform:none}
+.pp{position:relative;display:block;width:24px;height:24px}.pp .ic{position:absolute;inset:0;width:100%;height:100%}
+.pp .p1{margin-left:1.5px}.pp .p2{opacity:0}
+.isp .pp .p1{opacity:0}.isp .pp .p2{opacity:1}
 #bPlay .pp{width:28px;height:28px}#mP .pp{width:22px;height:22px}
-.tog{position:relative}.tog::after{content:'';position:absolute;left:50%;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--acc);transform:translateX(-50%) scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-.tog.on::after{transform:translateX(-50%) scale(1)}.tog.on .ic{filter:drop-shadow(0 0 6px #1db95499)}
-.tog .one{position:absolute;top:7px;right:5px;font-size:8px;font-weight:800;background:var(--acc);color:#000;border-radius:6px;padding:0 3px;line-height:11px;transform:scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}.tog.r1 .one{transform:scale(1)}
+.tog{position:relative}.tog::after{content:'';position:absolute;left:50%;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--acc);transform:translateX(-50%);opacity:0;transition:opacity .2s ease}
+.tog.on::after{opacity:1}
+.tog .one{position:absolute;top:7px;right:5px;font-size:8px;font-weight:800;background:var(--acc);color:#000;border-radius:6px;padding:0 3px;line-height:11px;opacity:0;transition:opacity .2s ease}.tog.r1 .one{opacity:1}
 .chip{display:inline-flex;align-items:center;gap:7px}.chip .dot{width:10px;height:10px;border-radius:50%;background-size:cover}
 .cov4{display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%;background:#282828}.cov4 img{width:100%;height:100%;object-fit:cover;display:block}
 .cov1{width:100%;height:100%;object-fit:cover;display:block}
 .tile .tcov{width:56px;height:56px;flex:none;overflow:hidden}.tile .tcov .cov{width:56px;height:56px}
-.ccov{width:142px;height:142px;border-radius:10px;overflow:hidden;box-shadow:0 6px 16px #0006}.ccov .cov,.ccov .cov4,.ccov .cov1{width:142px;height:142px;border-radius:0;box-shadow:none}
+.ccov{width:142px;height:142px;border-radius:4px;overflow:hidden}.ccov .cov,.ccov .cov4,.ccov .cov1{width:142px;height:142px;border-radius:0;box-shadow:none}
 .card .ccov .cov4 img{width:71px;height:71px;border-radius:0;box-shadow:none}
-.likedc{background:linear-gradient(135deg,#450af5,#8e8ee5)!important;color:#fff}.likedc .ic{width:40%;height:40%;filter:drop-shadow(0 4px 10px #0005)}
+.likedc{background:linear-gradient(135deg,#450af5,#8e8ee5)!important;color:#fff}.likedc .ic{width:40%;height:40%}
 .tile .likedc .ic{width:24px;height:24px}.cov .ic{width:45%;height:45%}
 /* ---- vibe ilustracije ---- */
-.vibe .ill{position:absolute;right:6px;bottom:2px;width:80px;height:80px;filter:drop-shadow(0 6px 10px #0006)}.ill svg{width:100%;height:100%;overflow:visible}
+.vibe .ill{position:absolute;right:8px;bottom:8px;width:52px;height:52px;opacity:.95}.ill svg{width:100%;height:100%;overflow:visible}
 .ill *{transform-box:fill-box;transform-origin:center}
 .moon{animation:sway 5s ease-in-out infinite}@keyframes sway{50%{transform:rotate(-10deg) translateY(-2px)}}
-.moon path{filter:drop-shadow(0 0 6px #ffe7a3aa)}
+
 .tw{animation:tw 2.2s ease-in-out infinite;animation-delay:var(--d)}@keyframes tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
 .lift{animation:lift 1.6s cubic-bezier(.45,0,.3,1) infinite}@keyframes lift{0%,100%{transform:translateY(8px) rotate(-4deg)}45%,55%{transform:translateY(-8px) rotate(3deg)}}
 .swt{animation:swt 1.6s ease-in infinite;opacity:0}@keyframes swt{0%,40%{opacity:0;transform:translateY(-10px)}60%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
@@ -173,23 +169,22 @@ body.drag #full{transition:none!important}
 .cone{animation:pop3 2s ease-in-out infinite;transform-origin:10% 90%!important}@keyframes pop3{0%,100%{transform:rotate(0)}10%{transform:rotate(-8deg) scale(1.05)}20%{transform:rotate(0)}}
 .conf>*{animation:conf 2s cubic-bezier(.2,.8,.3,1) infinite;animation-delay:var(--d);opacity:0}
 @keyframes conf{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
-.vibe:active .ill{transform:scale(1.12) rotate(-6deg);transition:transform .15s}
-.ill{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.ill *,.ill .conf>*,.ill .swt,.ill .wv{animation:none!important}.ill .swt,.ill .wv{opacity:.9}.ill .conf>*{opacity:.9;transform:translate(calc(var(--x)*.7),calc(var(--y)*.7)) rotate(var(--r))}
 /* ---- izvođač / album ---- */
 .ahero{position:relative;margin:calc(-16px - env(safe-area-inset-top)) -16px 0;height:min(82vw,360px);overflow:hidden;background:#222}
 .aimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;transform-origin:center top}
 .agrad{position:absolute;inset:0;background:linear-gradient(180deg,#0006 0,transparent 30%,transparent 50%,#121212 100%)}
-.aname{position:absolute;left:16px;right:16px;bottom:6px;margin:0;font-size:clamp(34px,10vw,52px);font-weight:900;letter-spacing:-1.5px;line-height:1;text-shadow:0 4px 24px #0009}
+.aname{position:absolute;left:16px;right:16px;bottom:8px;margin:0;font-size:clamp(32px,9vw,48px);font-weight:800;letter-spacing:-1px;line-height:1.05;text-shadow:0 2px 16px #0006}
 .aback{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;background:#0006;color:#fff!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .tog2 .ic{width:24px;height:24px}
 .num{counter-reset:n}.num .song::before{counter-increment:n;content:counter(n);width:18px;text-align:center;color:var(--sub);font-size:15px;flex:none}
-.abio{background:#ffffff0d;border-radius:14px;padding:16px;font-size:15px;line-height:1.55;color:#e8e8e8}
+.abio{background:#ffffff0d;border-radius:8px;padding:16px;font-size:15px;line-height:1.55;color:#e8e8e8}
 .aitag{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--sub)}.aitag .ic{width:14px;height:14px;color:var(--acc)}
 .acard img{border-radius:50%!important}.acard .t,.acard .s{text-align:center}
 .alink{cursor:pointer}.alink:active{opacity:.6}#fA.alink{text-decoration:underline;text-decoration-color:#ffffff40;text-underline-offset:3px}
-.albh{display:flex;justify-content:center;margin:4px 0 18px}.albc{width:min(62vw,260px);height:min(62vw,260px);border-radius:8px;object-fit:cover;box-shadow:0 14px 40px #000a;background:#282828}
-.sk1{background:linear-gradient(90deg,#242424 25%,#333 50%,#242424 75%);background-size:200% 100%;animation:shim 1.2s infinite linear}
-.fadein{animation:vin .45s cubic-bezier(.2,.8,.2,1)}
+.albh{display:flex;justify-content:center;margin:4px 0 18px}.albc{width:min(62vw,260px);height:min(62vw,260px);border-radius:4px;object-fit:cover;box-shadow:0 10px 30px #0008;background:#282828}
+.sk1{background:#242424;animation:skp 1.4s ease-in-out infinite}
+.fadein{animation:vin .2s ease-out}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -289,6 +284,8 @@ function shuf(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i
 const thumb=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* srpski padež: 1 pesma, 2–4 pesme, 5+ pesama */
+const pes=n=>{const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'pesma':a>=2&&a<=4&&(b<12||b>14)?'pesme':'pesama')};
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const PAL=['#7a3b28','#284f7a','#5b2a7a','#277a52','#7a2840','#4b6128','#7a6628','#2a6d73'];
 const col=id=>PAL[[...String(id||'')].reduce((a,c)=>a+c.charCodeAt(0),0)%PAL.length];
@@ -453,7 +450,7 @@ async function similarTo(id,play){if(!id)return;if(!D.settings.yt){toast('Za pre
   try{const recs=await recommend([id],play?6:3);if(!play)recs.an=null;if(!recs.length){if(play)toast('Nisam našao slične pesme');return}
     recs.forEach(s=>keep(s));D.recs=[...recs.map(s=>s.id),...D.recs.filter(x=>!recs.some(s=>s.id===x))].slice(0,30);if(D.liked.includes(id))D.bec={seed:id,ids:recs.map(s=>s.id)};save();
     const nw=recs.map(s=>s.id).filter(x=>x!==id);
-    if(play&&curId()===id){P.queue=[id,...nw];P.orig=[...P.queue];P.i=0;P.radio=recs.an||{};updFull();setTimeout(()=>cover(nw[0]),300);toast(`Sledećih ${nw.length} pesama su nove slične`)}
+    if(play&&curId()===id){P.queue=[id,...nw];P.orig=[...P.queue];P.i=0;P.radio=recs.an||{};updFull();setTimeout(()=>cover(nw[0]),300);toast(`Na redu: ${pes(nw.length)} sličnog zvuka`)}
     else if(play){P.shuffle=false;playList([id,...nw],0);P.radio=recs.an||{};toast(`Puštam „${S(id).itT||S(id).title}" + ${nw.length} sličnih`)}
     else toast(`${recs.length} novih preporuka na Početnoj`);
     if(V.n==='home')render();
@@ -468,17 +465,28 @@ async function refreshRecs(){if(!D.liked.length){toast('Prvo lajkuj nekoliko pes
 const P={queue:[],orig:[],i:-1,shuffle:false,repeat:0,playing:false};
 let LOADED=null,yt,ytReady=false,PENDING=null,UNLOCKED=false,REVEAL=false,WD,FULL=false,SEEKING=false,SWIPED=false;
 const curId=()=>P.queue[P.i];
+/* poslednja pesma i red se pamte (kao Spotify) — posle osvežavanja čekaju na pauzi */
+const KEYP='vibefy_player';let RESUME=null,RESUMET=0,PSAVED=0;
+function savePlayer(){try{if(P.i<0||!curId()){localStorage.removeItem(KEYP);return}const q=P.queue.slice(0,300),tmp={};
+  q.forEach(id=>{if(!D.songs[id]&&TMP[id])tmp[id]=TMP[id]});
+  let t=RESUME?RESUME.t:0;try{if(ytReady&&LOADED===curId()&&yt.getCurrentTime)t=yt.getCurrentTime()||t}catch(e){}
+  localStorage.setItem(KEYP,JSON.stringify({q,i:Math.min(P.i,q.length-1),t:Math.floor(t),sh:P.shuffle,rp:P.repeat,tmp}));PSAVED=Date.now()}catch(e){}}
+function restorePlayer(){try{const d=JSON.parse(localStorage.getItem(KEYP));if(!d||!Array.isArray(d.q)||!d.q.length)return;
+  Object.entries(d.tmp||{}).forEach(([id,o])=>{if(!D.songs[id])TMP[id]=o});const cur=d.q[d.i];
+  const q=d.q.filter(id=>S(id)&&!isDis(id));const i=q.indexOf(cur);if(i<0)return;
+  P.queue=q;P.orig=[...q];P.i=i;P.shuffle=!!d.sh;P.repeat=d.rp|0;P.playing=false;RESUME={t:+d.t||0}}catch(e){}}
 window.onYouTubeIframeAPIReady=()=>{
   yt=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},
     events:{onReady:()=>{ytReady=true;fullVol();if(PENDING){yt.loadVideoById(PENDING);PENDING=null}},onStateChange:onState,onError:()=>{toast('Ova pesma ne može da se pusti, preskačem');setTimeout(()=>next(true),900)}}})};
 function fullVol(){try{yt.unMute();if(yt.getVolume&&yt.getVolume()<100)yt.setVolume(100)}catch(e){}}
-function onState(e){P.playing=e.data===1;if(e.data===1)fullVol();if(e.data===1){UNLOCKED=true;if(REVEAL){REVEAL=false;placeYT()}}if(e.data===0)next(true);updPlayIcons()}
+function onState(e){P.playing=e.data===1;if(e.data===1){fullVol();if(RESUMET>1){const t=RESUMET;RESUMET=0;try{yt.seekTo(t,true)}catch(_){}}}if(e.data===1){UNLOCKED=true;if(REVEAL){REVEAL=false;placeYT()}}if(e.data===0)next(true);updPlayIcons()}
 function playList(ids,i=0){P.radio=null;const want=ids[i];const ok=ids.filter(x=>!isDis(x));if(!ok.length)return;let start=ok.indexOf(want);if(start<0)start=0;P.orig=[...ok];
   if(P.shuffle){P.queue=[ok[start],...shuf(ok.filter((_,k)=>k!==start))];playAt(0)}else{P.queue=[...ok];playAt(start)}}
 function playCtx(ctx,i){playList(LISTS[ctx]||[],i)}
-function playAt(i){while(i<P.queue.length&&isDis(P.queue[i]))i++;const id=P.queue[i];if(!id)return;P.i=i;
+function playAt(i,resume){while(i<P.queue.length&&isDis(P.queue[i]))i++;const id=P.queue[i];if(!id)return;P.i=i;
+  if(!resume){RESUME=null;RESUMET=0}
   const s=keep(S(id)||{id,title:'YouTube pesma',artist:''});
-  D.recent=[id,...D.recent.filter(x=>x!==id)].slice(0,30);D.plays[id]=(D.plays[id]||0)+1;save();
+  if(!resume){D.recent=[id,...D.recent.filter(x=>x!==id)].slice(0,30);D.plays[id]=(D.plays[id]||0)+1}save();savePlayer();
   loadFor(s);
   setMS(s);updMini();updFull();markPlaying();
   cover(id).then(()=>{if(curId()===id)loadLyrics(id)});if(s.cover!==undefined)loadLyrics(id);
@@ -502,7 +510,8 @@ function next(auto){if(P.i<0)return;
   const k=nextIdx(P.i);if(k>=0)playAt(k);else if(P.repeat===1&&nextIdx(-1)>=0)playAt(nextIdx(-1));else if(P.radio&&D.settings.gemini){WAITX=true;toast('Tražim još sličnih pesama…',8000);extendRadio()}else{P.playing=false;if(ytReady)yt.pauseVideo();updPlayIcons()}}
 function prevSong(){let k=P.i-1;while(k>=0&&isDis(P.queue[k]))k--;if(k>=0)playAt(k);else if(ytReady)yt.seekTo(0,true)}
 function prev(){if(P.i<0)return;haptic();if(ytReady&&yt.getCurrentTime()>3)yt.seekTo(0,true);else prevSong()}
-function togglePlay(){if(!ytReady||P.i<0)return;haptic();yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()}
+function togglePlay(){if(RESUME&&P.i>=0){haptic();RESUMET=RESUME.t;RESUME=null;playAt(P.i,true);return}
+  if(!ytReady||P.i<0)return;haptic();yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()}
 function toggleShuffle(){P.shuffle=!P.shuffle;const cur=curId();
   if(P.i>=0){if(P.shuffle){P.queue=[...P.queue.slice(0,P.i+1),...shuf(P.queue.slice(P.i+1))]}else if(P.orig.includes(cur)){P.queue=[...P.orig];P.i=P.orig.indexOf(cur)}}
   updFull();toast(P.shuffle?'Nasumično uključeno':'Nasumično isključeno')}
@@ -512,7 +521,7 @@ function setMS(s){if(!('mediaSession'in navigator))return;try{
   navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:s.artist,album:'Vibefy',artwork:[{src:art(s.id),sizes:s.cover?'600x600':'320x180',type:'image/jpeg'}]});
   [['play',()=>yt.playVideo()],['pause',()=>yt.pauseVideo()],['nexttrack',()=>next()],['previoustrack',()=>prev()]].forEach(([a,f])=>navigator.mediaSession.setActionHandler(a,f))}catch(e){}}
 setInterval(()=>{if(!ytReady||P.i<0||!yt.getDuration)return;const d=yt.getDuration()||0,t=yt.getCurrentTime()||0,p=d?t/d:0;
-  $('#mBar').style.width=(p*100)+'%';if(FULL&&!SEEKING){$('#seek').value=p*1000;$('#seek').style.setProperty('--p',(p*100)+'%');$('#tC').textContent=fmt(t);$('#tD').textContent=fmt(d)}tickLyr(t)},400);
+  $('#mBar').style.width=(p*100)+'%';if(P.playing&&Date.now()-PSAVED>5000)savePlayer();if(FULL&&!SEEKING){$('#seek').value=p*1000;$('#seek').style.setProperty('--p',(p*100)+'%');$('#tC').textContent=fmt(t);$('#tD').textContent=fmt(d)}tickLyr(t)},400);
 $('#seek').addEventListener('input',()=>{SEEKING=true;$('#seek').style.setProperty('--p',($('#seek').value/10)+'%');if(ytReady)$('#tC').textContent=fmt($('#seek').value/1000*yt.getDuration())});
 $('#seek').addEventListener('change',()=>{if(ytReady)yt.seekTo($('#seek').value/1000*yt.getDuration(),true);SEEKING=false});
 
@@ -606,20 +615,21 @@ function rows(ids,ctx){ids=ids.filter(id=>S(id)&&!isDis(id));LISTS[ctx]=ids;warm
   <button class="ib${lk?' on':''}" data-like="${id}" onclick="like('${id}')">${HEART(lk)}</button><button class="ib" onclick="menu('${id}','${ctx}')">${I('more')}</button></div>`}).join('')}
 const plCov=ids=>{ids=ids.filter(id=>S(id));if(ids.length>=4)return`<div class="cov4">${ids.slice(0,4).map(id=>`<img data-c="${id}" src="${art(id)}" alt="">`).join('')}</div>`;if(ids.length)return`<img class="cov1" data-c="${ids[0]}" src="${art(ids[0])}" alt="">`;return`<div class="cov" style="background:#2a2a2a;color:#888">${I('note')}</div>`};
 const likedCov=()=>`<div class="cov likedc">${I('heartf')}</div>`;
-const tileLiked=()=>`<button class="tile" onclick="go('list','liked')">${likedCov()}<div class="meta"><div class="t">Omiljene pesme</div><div class="s">${D.liked.length} pesama</div></div></button>`;
-const tilePl=p=>`<button class="tile" onclick="go('list','${p.id}')"><div class="tcov">${plCov(p.songs)}</div><div class="meta"><div class="t">${esc(p.name)}</div><div class="s">Plejlista · ${p.songs.length} pesama</div></div></button>`;
+const tileLiked=()=>`<button class="tile" onclick="go('list','liked')">${likedCov()}<div class="meta"><div class="t">Omiljene pesme</div><div class="s">${pes(D.liked.length)}</div></div></button>`;
+const tilePl=p=>`<button class="tile" onclick="go('list','${p.id}')"><div class="tcov">${plCov(p.songs)}</div><div class="meta"><div class="t">${esc(p.name)}</div><div class="s">Plejlista · ${pes(p.songs.length)}</div></div></button>`;
 
 const EQ='<span class="eq"><i></i><i></i><i></i></span>';
 function cards(ids,ctx,d=0){ids=ids.filter(id=>S(id)&&!isDis(id));LISTS[ctx]=ids;warm(ids);
   return`<div class="hs">${ids.map((id,i)=>{const s=S(id),cur=curId()===id;
     return`<button class="card${cur?' playing':''}" data-lp="${id}|${ctx}" style="--i:${Math.min(i,6)};--d:${d}ms" onclick="playCtx('${ctx}',${i})"><img class="fade" data-c="${id}" src="${art(id)}" loading="lazy" onload="this.classList.add('ld')" alt=""><div class="t">${cur?EQ:''}${esc(s.itT||s.title)}</div><div class="s">${esc(s.itA||s.artist)}</div></button>`}).join('')}</div>`}
-function plCards(){const L=[`<button class="card" style="--i:0" onclick="go('list','liked')"><div class="ccov">${likedCov()}</div><div class="t">Omiljene pesme</div><div class="s">${D.liked.length} pesama</div></button>`,
+function plCards(){const L=[`<button class="card" style="--i:0" onclick="go('list','liked')"><div class="ccov">${likedCov()}</div><div class="t">Omiljene pesme</div><div class="s">${pes(D.liked.length)}</div></button>`,
   ...D.playlists.map((p,i)=>`<button class="card" style="--i:${Math.min(i+1,6)}" onclick="go('list','${p.id}')"><div class="ccov">${plCov(p.songs)}</div><div class="t">${esc(p.name)}</div><div class="s">Plejlista · ${p.songs.length}</div></button>`)];
   return`<div class="hs">${L.join('')}</div>`}
 function warm(ids){ids.filter(id=>S(id)&&S(id).cover===undefined&&!COVQ[id]).slice(0,10).forEach((id,k)=>setTimeout(()=>cover(id),300+k*300))}
-let DBUSY=false;
+let DBUSY=false;const DMIN=5;
 async function makeDaily(force){const today=new Date().toDateString();
-  if(DBUSY||(!force&&D.daily&&D.daily.date===today))return;if(!D.liked.length&&!D.recent.length)return;
+  const fresh=D.daily&&D.daily.date===today&&((D.daily.ids||[]).length>=8||D.daily.n===D.liked.length);
+  if(DBUSY||(!force&&fresh))return;if(D.liked.length<DMIN)return;
   DBUSY=true;if(V.n==='home'||(V.n==='list'&&V.a==='daily'))render();if(force)toast('Pravim novi Dnevni mix…',15000);
   try{const pool=[...new Set([...D.liked,...Object.keys(D.plays).sort((a,b)=>D.plays[b]-D.plays[a]).slice(0,15)])].filter(id=>D.songs[id]&&!isDis(id));
     const base=shuf(pool).slice(0,6);let fresh=[];
@@ -629,15 +639,15 @@ async function makeDaily(force){const today=new Date().toDateString();
     ids=ids.filter(id=>D.songs[id]&&!isDis(id));
     const fr=shuf(ids.filter(x=>!base.includes(x))),bs=shuf(base),out=[];
     while((fr.length||bs.length)&&out.length<15){if(fr.length)out.push(fr.shift());if(bs.length&&(out.length%3===2||!fr.length))out.push(bs.shift())}
-    D.daily={date:today,ids:out};save();if(force)hideToast()}
+    D.daily={date:today,ids:out,n:D.liked.length};save();if(force)hideToast()}
   finally{DBUSY=false;if(V.n==='home'||(V.n==='list'&&V.a==='daily'))render()}}
 function dailyCard(){
   if(DBUSY&&!D.daily)return`<div class="daily sec" style="--i:0"><div class="coll"></div><div class="dm"><small>NAPRAVLJENO ZA TEBE</small><b>Dnevni mix</b><span>Biram pesme po tvom ukusu…</span></div></div>`;
-  const ids=(D.daily?.ids||[]).filter(id=>S(id)&&!isDis(id));
-  if(!ids.length)return`<div class="daily sec" style="--i:0"><div class="coll" style="display:grid;place-items:center;color:var(--acc)">${I('sparkle','big2')}</div><div class="dm"><small>NAPRAVLJENO ZA TEBE</small><b>Dnevni mix</b><span>Lajkuj nekoliko pesama i svaki dan ćeš ovde dobiti novi miks po tvom ukusu.</span></div></div>`;
+  const ids=D.liked.length<DMIN?[]:(D.daily?.ids||[]).filter(id=>S(id)&&!isDis(id));
+  if(!ids.length){const left=DMIN-D.liked.length;return`<div class="daily sec" style="--i:0"><div class="coll" style="display:grid;place-items:center;color:var(--acc)">${I('sparkle','big2')}</div><div class="dm"><small>NAPRAVLJENO ZA TEBE</small><b>Dnevni mix</b><span>${left>0?`Lajkuj još ${pes(left)} i svaki dan ćeš ovde dobiti novi miks po tvom ukusu.`:'Pravim tvoj miks…'}</span></div></div>`}
   LISTS.daily=ids;const arts=[...new Set(ids.map(id=>S(id).itA||S(id).artist))].slice(0,3).join(', ');
-  return`<button class="daily sec" id="dailyC" style="--i:0" onclick="go('list','daily')"><div class="coll">${ids.slice(0,4).map(id=>`<img data-c="${id}" src="${art(id)}" alt="">`).join('')}</div>
-   <div class="dm"><small>NAPRAVLJENO ZA TEBE</small><b>Dnevni mix</b><span>${esc(arts)} i još · ${ids.length} pesama</span></div>
+  return`<button class="daily sec" id="dailyC" style="--i:0" onclick="go('list','daily')">${ids.length>=4?`<div class="coll">${ids.slice(0,4).map(id=>`<img data-c="${id}" src="${art(id)}" alt="">`).join('')}</div>`:`<div class="coll one"><img data-c="${ids[0]}" src="${art(ids[0])}" alt=""></div>`}
+   <div class="dm"><small>NAPRAVLJENO ZA TEBE</small><b>Dnevni mix</b><span>${esc(arts)} i još · ${pes(ids.length)}</span></div>
    <span class="pbtn" onclick="event.stopPropagation();haptic();playCtx('daily',0)">${I('play')}</span></button>`}
 function afterHome(){makeDaily();const ids=D.daily?.ids||[];if(ids[0]){warm(ids.slice(0,4));domColor(ids[0]).then(c=>{const el=$('#dailyC');if(el)el.style.background=`linear-gradient(135deg,color-mix(in srgb, ${c} 85%, black),#161616 85%)`})}}
 function homeV(){const h=new Date().getHours(),g=h<5?'Laku noć':h<12?'Dobro jutro':h<18?'Dobar dan':'Dobro veče';let i=1;
@@ -668,7 +678,7 @@ async function doSearch(e){e.preventDefault();const q=$('#q').value.trim();if(!q
   SEARCHING=false;render()}
 function libV(){return`<div class="row between"><h1>Biblioteka</h1><button class="btn2" onclick="newPl()">+ Nova plejlista</button></div>`+tileLiked()+D.playlists.map(tilePl).join('')+
   (D.playlists.length?'':'<p class="muted" style="margin:12px 0">Još nemaš plejliste. Napravi prvu ili sačuvaj neki vibe miks.</p>')+
-  `<button class="tile" onclick="go('list','disliked')"><div class="cov" style="background:#3a2020;color:#ff8a8a">${I('ban')}</div><div class="meta"><div class="t">Ne sviđa mi se</div><div class="s">${D.disliked.length} pesama · ne puštam ih</div></div></button>`+
+  `<button class="tile" onclick="go('list','disliked')"><div class="cov" style="background:#3a2020;color:#ff8a8a">${I('ban')}</div><div class="meta"><div class="t">Ne sviđa mi se</div><div class="s">${pes(D.disliked.length)} · ne puštam ih</div></div></button>`+
   `<h2>Rezervna kopija</h2><p class="muted">Podaci su samo u ovom Brave-u. Povremeno izvezi kopiju.</p>
   <div class="row" style="margin-top:10px"><button class="btn2" onclick="exportData()">Izvezi</button><button class="btn2" onclick="$('#imp').click()">Uvezi</button></div>`}
 function listV(a){let name,ids,extra='';
@@ -680,7 +690,7 @@ function listV(a){let name,ids,extra='';
   else if(a==='mix'){if(!MIX){setTimeout(back);return''}name=MIX.name;ids=MIX.ids;extra=`<button class="btn2" onclick="saveMix()">Sačuvaj kao plejlistu</button><button class="btn2 ibtn" onclick="vibeMix('${MIX.v}')">${I('refresh')}Novi miks</button>`}
   else{const p=D.playlists.find(p=>p.id===a);if(!p){setTimeout(back);return''}name=p.name;ids=p.songs;extra=`<button class="btn2" onclick="renPl('${a}')">Preimenuj</button><button class="btn2" onclick="delPl('${a}')">Obriši</button>`}
   const list=rows(ids,a),n=LISTS[a].length;
-  return head(name)+`<p class="muted">${n} pesama</p>
+  return head(name)+`<p class="muted">${pes(n)}</p>
   <div class="row" style="margin:14px 0;flex-wrap:wrap"><button class="btn ibtn" onclick="playAll('${a}',false)">${I('play')}Pusti</button><button class="btn2 ibtn" onclick="playAll('${a}',true)">${I('shuffle')}Nasumično</button>${extra}</div>`+
   (n?list:'<p class="muted">Prazno. Dodaj pesme preko srca ili menija (tri tačke).</p>')}
 function playAll(ctx,sh){const L=LISTS[ctx]||[];if(!L.length)return;P.shuffle=!!sh;playList(L,sh?Math.random()*L.length|0:0)}
@@ -746,7 +756,7 @@ function albumV(cid){const d=ALB[cid];
   return`<button class="ib" onclick="back()" style="color:#fff;margin-left:-10px">${I('back','lg')}</button>
    <div class="albh"><img class="albc" src="${(c.artworkUrl100||'').replace(/\d+x\d+bb/,'600x600bb')}" alt=""></div>
    <h1 style="margin-bottom:6px">${esc(c.collectionName||'Album')}</h1>
-   <div class="row between"><div><div class="alink" style="font-weight:700" data-n="${esc(mainArtist(c.artistName))}" onclick="go('artist',this.dataset.n)">${esc(c.artistName||'')}</div><div class="muted" style="font-size:13px">${c.trackCount>3?'Album':'Singl'} · ${(c.releaseDate||'').slice(0,4)} · ${d.songs.length} pesama</div></div>
+   <div class="row between"><div><div class="alink" style="font-weight:700" data-n="${esc(mainArtist(c.artistName))}" onclick="go('artist',this.dataset.n)">${esc(c.artistName||'')}</div><div class="muted" style="font-size:13px">${c.trackCount>3?'Album':'Singl'} · ${(c.releaseDate||'').slice(0,4)} · ${pes(d.songs.length)}</div></div>
    <div class="row"><button class="ib tog2" onclick="haptic();P.shuffle=true;playCtx('${ctx}',Math.random()*(LISTS['${ctx}']||[]).length|0)">${I('shuffle')}</button><button class="pbtn" onclick="haptic();P.shuffle=false;playCtx('${ctx}',0)">${I('play')}</button></div></div>
    <div style="margin-top:14px">${rows(d.songs,ctx)}</div>`}
 
@@ -766,13 +776,18 @@ async function vibeMix(v){const vb=VIBES[v];if(BUSY)return;
     MIX={v,name:`${vb.n} miks`,ids};hideToast();
     if(V.n==='list'&&V.a==='mix')render();else go('list','mix');
   }finally{BUSY=false}}
-function saveMix(){const name=prompt('Naziv plejliste',MIX.name);if(!name)return;MIX.ids.forEach(id=>keep(S(id)));
-  D.playlists.unshift({id:'pl_'+Date.now().toString(36),name:name.trim(),songs:[...MIX.ids]});save();toast('Plejlista sačuvana')}
+function saveMix(){if(!MIX)return;const M=MIX;askText('Sačuvaj kao plejlistu',M.name,'Sačuvaj',name=>{M.ids.forEach(id=>keep(S(id)));
+  D.playlists.unshift({id:'pl_'+Date.now().toString(36),name,songs:[...M.ids]});save();toast('Plejlista je sačuvana')})}
 
+/* ---------- Dijalozi u stilu aplikacije (umesto prompt/confirm) ---------- */
+let ASKCB=null;
+function askText(title,val,okL,cb){ASKCB=cb;sheet(`<h2 style="margin-top:0">${esc(title)}</h2><input id="askI" class="dlgI" value="${esc(val||'')}" maxlength="80" autocomplete="off" enterkeyhint="done" onkeydown="if(event.key==='Enter')askOk()"><div class="dlgB"><button class="btn2" onclick="closeSheet()">Otkaži</button><button class="btn" onclick="askOk()">${esc(okL)}</button></div>`);setTimeout(()=>{const i=$('#askI');if(i)try{i.focus();i.select()}catch(e){}},80)}
+function askConfirm(title,text,okL,cb,red){ASKCB=cb;sheet(`<h2 style="margin-top:0">${esc(title)}</h2><p class="muted">${esc(text)}</p><div class="dlgB"><button class="btn2" onclick="closeSheet()">Otkaži</button><button class="btn${red?' red':''}" onclick="askOk()">${esc(okL)}</button></div>`)}
+function askOk(){const i=$('#askI'),v=i?i.value.trim():true;if(i&&!v){i.focus();return}const cb=ASKCB;ASKCB=null;closeSheet();if(cb)cb(v)}
 /* ---------- Biblioteka i meni ---------- */
-function newPl(after){const name=prompt('Naziv nove plejliste');if(!name||!name.trim())return null;const p={id:'pl_'+Date.now().toString(36),name:name.trim(),songs:[]};D.playlists.unshift(p);save();if(!after)render();return p}
-function renPl(id){const p=D.playlists.find(x=>x.id===id);const n=prompt('Novi naziv',p.name);if(n&&n.trim()){p.name=n.trim();save();render()}}
-function delPl(id){const p=D.playlists.find(x=>x.id===id);if(confirm(`Obrisati plejlistu „${p.name}"? Pesme ostaju u Omiljenim.`)){D.playlists=D.playlists.filter(x=>x.id!==id);save();back()}}
+function newPl(cb){askText('Nova plejlista','','Napravi',name=>{const p={id:'pl_'+Date.now().toString(36),name,songs:[]};D.playlists.unshift(p);save();if(cb)cb(p);else{render();toast(`Plejlista „${name}" je napravljena`)}})}
+function renPl(id){const p=D.playlists.find(x=>x.id===id);if(!p)return;askText('Preimenuj plejlistu',p.name,'Sačuvaj',n=>{p.name=n;save();render()})}
+function delPl(id){const p=D.playlists.find(x=>x.id===id);if(!p)return;askConfirm('Obrisati plejlistu?',`„${p.name}" će biti obrisana. Pesme ostaju u Omiljenim.`,'Obriši',()=>{D.playlists=D.playlists.filter(x=>x.id!==id);save();back();toast('Plejlista je obrisana')},true)}
 function addToPl(pid,id){const p=D.playlists.find(x=>x.id===pid);keep(S(id));if(!p.songs.includes(id))p.songs.push(id);save();closeSheet();toast('Dodato u „'+p.name+'"');render()}
 function rmFromPl(pid,id){const p=D.playlists.find(x=>x.id===pid);p.songs=p.songs.filter(x=>x!==id);save();closeSheet();render()}
 function tagV(id,k,el){const s=keep(S(id));s.vibes=s.vibes.includes(k)?s.vibes.filter(x=>x!==k):[...s.vibes,k];save();el.classList.toggle('on')}
@@ -790,7 +805,7 @@ function menu(id,ctx){if(!id)return;const s=S(id),lk=D.liked.includes(id),vib=D.
   <div style="padding:14px 4px"><div class="muted" style="margin-bottom:6px">Vibe oznake (ulaze u tvoje mikseve)</div>
   ${Object.entries(VIBES).map(([k,v])=>`<button class="chip${vib.includes(k)?' on':''}" onclick="tagV('${id}','${k}',this)"><i class="dot" style="background-image:${v.c}"></i>${v.n}</button>`).join('')}</div>
   <button class="opt" style="border:0;justify-content:center;color:var(--sub)" onclick="closeSheet()">Zatvori</button>`)}
-function pickPl(id){sheet(`<h2 style="margin-top:0">Dodaj u plejlistu</h2><button class="opt" onclick="const p=newPl(true);if(p)addToPl(p.id,'${id}')">${I('plus')}Nova plejlista</button>`+
+function pickPl(id){sheet(`<h2 style="margin-top:0">Dodaj u plejlistu</h2><button class="opt" onclick="newPl(p=>addToPl(p.id,'${id}'))">${I('plus')}Nova plejlista</button>`+
   D.playlists.map(p=>`<button class="opt" onclick="addToPl('${p.id}','${id}')">${esc(p.name)} <span class="muted">· ${p.songs.length}</span></button>`).join('')+
   `<button class="opt" style="border:0;justify-content:center;color:var(--sub)" onclick="closeSheet()">Zatvori</button>`)}
 function showQueue(){const up=P.queue.map((id,k)=>({id,k})).slice(P.i).filter(x=>!isDis(x.id));
@@ -801,12 +816,14 @@ function showQueue(){const up=P.queue.map((id,k)=>({id,k})).slice(P.i).filter(x=
 function exportData(){const data={...D,settings:{model:D.settings.model}};const b=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='vibefy-kopija-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove()}
 function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d.songs!=='object')throw 0;
-  if(!confirm('Zameniti trenutnu biblioteku podacima iz fajla?'))return;const keys=D.settings;localStorage.setItem(KEY,JSON.stringify(d));D=load();
-  D.settings=Object.assign({},D.settings,{yt:keys.yt,gemini:keys.gemini});save();render();toast('Uvezeno')}catch(e){toast('Neispravan fajl')}inp.value=''};r.readAsText(f)}
+  askConfirm('Zameniti biblioteku?','Trenutna biblioteka biće zamenjena podacima iz fajla.','Zameni',()=>{const keys=D.settings;localStorage.setItem(KEY,JSON.stringify(d));D=load();
+  D.settings=Object.assign({},D.settings,{yt:keys.yt,gemini:keys.gemini});save();render();toast('Uvezeno')},true)}catch(e){toast('Neispravan fajl')}inp.value=''};r.readAsText(f)}
 
 /* ---------- iOS: traka na vrhu, dugi pritisak, povlačenje nadole ---------- */
-function onScroll(){const ai=$('.aimg');if(ai)ai.style.transform=`translateY(${Math.min(scrollY,400)*.45}px) scale(${1+Math.min(scrollY,300)/1500})`;const ah=$('.ahero .aname');if(ah)ah.style.opacity=Math.max(0,1-scrollY/220);
-  $('#topbar').classList.toggle('show',scrollY>44&&!!$('#tbT').textContent)}
+/* blag paralaks samo na stranici izvođača, jednom po frejmu */
+let SCR=0;function onScroll(){if(SCR)return;SCR=requestAnimationFrame(()=>{SCR=0;const y=scrollY;
+  if(V.n==='artist'){const ai=$('.aimg');if(ai)ai.style.transform=`translate3d(0,${Math.min(y,400)*.3}px,0)`;const ah=$('.ahero .aname');if(ah)ah.style.opacity=Math.max(0,1-y/240)}
+  $('#topbar').classList.toggle('show',y>44&&!!$('#tbT').textContent)})}
 addEventListener('scroll',onScroll,{passive:true});
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.src&&t.src!==PH&&!t.src.startsWith('data:')){t.src=PH;t.classList.add('ld')}},true);
 document.addEventListener('touchstart',()=>{},{passive:true}); // :active na iOS-u
@@ -855,6 +872,8 @@ addEventListener('popstate',e=>{const d=(e.state&&e.state.vf)|0;
 try{history.replaceState({vf:0},'')}catch(e){}
 ['touchend','click'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(hSync),true));
 
+restorePlayer();
+addEventListener('pagehide',savePlayer);document.addEventListener('visibilitychange',()=>{if(document.hidden)savePlayer()});
 render();
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
