@@ -436,8 +436,10 @@ async function similarTo(id,play){if(!id)return;if(!D.settings.yt){toast('Za pre
   if(RBUSY){toast('Već tražim preporuke…');return}RBUSY=true;if(play)toast('Tražim slične pesme…',15000);
   try{const recs=await recommend([id],play?6:3);if(!recs.length){if(play)toast('Nisam našao slične pesme');return}
     recs.forEach(s=>keep(s));D.recs=[...recs.map(s=>s.id),...D.recs.filter(x=>!recs.some(s=>s.id===x))].slice(0,30);if(D.liked.includes(id))D.bec={seed:id,ids:recs.map(s=>s.id)};save();
-    if(curId()===id){const pos=P.i+1;P.queue.splice(pos,0,...recs.map(s=>s.id).filter(x=>!P.queue.includes(x)))}
-    toast(curId()===id?`Dodao sam ${recs.length} sličnih pesama u red`:`${recs.length} novih preporuka na Početnoj`);
+    const nw=recs.map(s=>s.id).filter(x=>x!==id);
+    if(play&&curId()===id){P.queue=[id,...nw];P.orig=[...P.queue];P.i=0;updFull();setTimeout(()=>cover(nw[0]),300);toast(`Sledećih ${nw.length} pesama su nove slične`)}
+    else if(play){P.shuffle=false;playList([id,...nw],0);toast(`Puštam „${S(id).itT||S(id).title}" + ${nw.length} sličnih`)}
+    else toast(`${recs.length} novih preporuka na Početnoj`);
     if(V.n==='home')render();
   }finally{RBUSY=false}}
 async function refreshRecs(){if(!D.liked.length){toast('Prvo lajkuj nekoliko pesama');return}
