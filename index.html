@@ -174,6 +174,21 @@ body.drag #full{transition:none!important}
 @keyframes conf{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
 .vibe:active .ill{transform:scale(1.12) rotate(-6deg);transition:transform .15s}
 .ill{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+/* ---- izvođač / album ---- */
+.ahero{position:relative;margin:calc(-16px - env(safe-area-inset-top)) -16px 0;height:min(82vw,360px);overflow:hidden;background:#222}
+.aimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;transform-origin:center top}
+.agrad{position:absolute;inset:0;background:linear-gradient(180deg,#0006 0,transparent 30%,transparent 50%,#121212 100%)}
+.aname{position:absolute;left:16px;right:16px;bottom:6px;margin:0;font-size:clamp(34px,10vw,52px);font-weight:900;letter-spacing:-1.5px;line-height:1;text-shadow:0 4px 24px #0009}
+.aback{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;background:#0006;color:#fff!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tog2 .ic{width:24px;height:24px}
+.num{counter-reset:n}.num .song::before{counter-increment:n;content:counter(n);width:18px;text-align:center;color:var(--sub);font-size:15px;flex:none}
+.abio{background:#ffffff0d;border-radius:14px;padding:16px;font-size:15px;line-height:1.55;color:#e8e8e8}
+.aitag{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--sub)}.aitag .ic{width:14px;height:14px;color:var(--acc)}
+.acard img{border-radius:50%!important}.acard .t,.acard .s{text-align:center}
+.alink{cursor:pointer}.alink:active{opacity:.6}#fA.alink{text-decoration:underline;text-decoration-color:#ffffff40;text-underline-offset:3px}
+.albh{display:flex;justify-content:center;margin:4px 0 18px}.albc{width:min(62vw,260px);height:min(62vw,260px);border-radius:8px;object-fit:cover;box-shadow:0 14px 40px #000a;background:#282828}
+.sk1{background:linear-gradient(90deg,#242424 25%,#333 50%,#242424 75%);background-size:200% 100%;animation:shim 1.2s infinite linear}
+.fadein{animation:vin .45s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -201,6 +216,7 @@ body.drag #full{transition:none!important}
 <symbol id="i-nextup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 6h14M3 12h14M3 18h8M18 15v6M15 18h6"/></g></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></g></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></g></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></symbol>
 <symbol id="i-dumbbell" viewBox="0 0 24 24"><g fill="currentColor"><rect x="2" y="8.5" width="3" height="7" rx="1"/><rect x="5" y="6" width="3.2" height="12" rx="1.2"/><rect x="8" y="11" width="8" height="2" rx="1"/><rect x="15.8" y="6" width="3.2" height="12" rx="1.2"/><rect x="19" y="8.5" width="3" height="7" rx="1"/></g></symbol>
 <symbol id="i-headph" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="13.5" width="5" height="7.5" rx="2" fill="currentColor"/><rect x="16" y="13.5" width="5" height="7.5" rx="2" fill="currentColor"/></symbol>
@@ -237,7 +253,7 @@ body.drag #full{transition:none!important}
     <div class="slide"><img id="aPrev" alt=""></div><div class="slide"><img id="aCur" alt=""></div><div class="slide"><img id="aNext" alt=""></div>
   </div></div>
   <div class="row between">
-    <div class="meta"><div id="fT" class="t" style="font-size:22px;font-weight:700"></div><div id="fA" class="s" style="font-size:16px"></div></div>
+    <div class="meta"><div id="fT" class="t" style="font-size:22px;font-weight:700"></div><div id="fA" class="s alink" style="font-size:16px" onclick="goArtist(curId())"></div></div>
     <button id="fD" class="ib" style="font-size:24px" title="Ne sviđa mi se" onclick="dislike(curId())"><svg class="ic"><use href="#i-ban"/></svg></button>
     <button id="fL" class="ib" style="font-size:26px" title="Sviđa mi se" onclick="like(curId())"></button>
   </div>
@@ -300,7 +316,7 @@ const KEY='vibefy_v1';
 const DEF_SET={yt:'',gemini:'',model:'gemini-flash-latest'};
 function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!d||typeof d.songs!=='object')d={songs:{}};
-  d.plays=d.plays||{};d.skips=d.skips||{};d.daily=d.daily||null;d.bec=d.bec||null;d.liked=d.liked||[];d.disliked=d.disliked||[];d.playlists=d.playlists||[];d.recent=d.recent||[];d.recs=d.recs||[];
+  d.plays=d.plays||{};d.skips=d.skips||{};d.daily=d.daily||null;d.bec=d.bec||null;d.artists=d.artists||{};d.liked=d.liked||[];d.disliked=d.disliked||[];d.playlists=d.playlists||[];d.recent=d.recent||[];d.recs=d.recs||[];
   d.settings=Object.assign({},DEF_SET,d.settings||{});if(d.settings.model==='gemini-2.5-flash')d.settings.model=DEF_SET.model;return d}
 let D=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Greška pri čuvanju')}}
@@ -423,8 +439,9 @@ let yt,ytReady=false,PENDING=null,UNLOCKED=false,REVEAL=false,WD,FULL=false,SEEK
 const curId=()=>P.queue[P.i];
 window.onYouTubeIframeAPIReady=()=>{
   yt=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},
-    events:{onReady:()=>{ytReady=true;if(PENDING){yt.loadVideoById(PENDING);PENDING=null}},onStateChange:onState,onError:()=>{toast('Ova pesma ne može da se pusti, preskačem');setTimeout(()=>next(true),900)}}})};
-function onState(e){P.playing=e.data===1;if(e.data===1){UNLOCKED=true;if(REVEAL){REVEAL=false;placeYT()}}if(e.data===0)next(true);updPlayIcons()}
+    events:{onReady:()=>{ytReady=true;fullVol();if(PENDING){yt.loadVideoById(PENDING);PENDING=null}},onStateChange:onState,onError:()=>{toast('Ova pesma ne može da se pusti, preskačem');setTimeout(()=>next(true),900)}}})};
+function fullVol(){try{yt.unMute();if(yt.getVolume&&yt.getVolume()<100)yt.setVolume(100)}catch(e){}}
+function onState(e){P.playing=e.data===1;if(e.data===1)fullVol();if(e.data===1){UNLOCKED=true;if(REVEAL){REVEAL=false;placeYT()}}if(e.data===0)next(true);updPlayIcons()}
 function playList(ids,i=0){const want=ids[i];const ok=ids.filter(x=>!isDis(x));if(!ok.length)return;let start=ok.indexOf(want);if(start<0)start=0;P.orig=[...ok];
   if(P.shuffle){P.queue=[ok[start],...shuf(ok.filter((_,k)=>k!==start))];playAt(0)}else{P.queue=[...ok];playAt(start)}}
 function playCtx(ctx,i){playList(LISTS[ctx]||[],i)}
@@ -436,9 +453,10 @@ function playAt(i){while(i<P.queue.length&&isDis(P.queue[i]))i++;const id=P.queu
   cover(id).then(()=>{if(curId()===id)loadLyrics(id)});if(s.cover!==undefined)loadLyrics(id);
   const nx=P.queue[i+1];if(nx)setTimeout(()=>cover(nx),1500);
   clearTimeout(WD);WD=setTimeout(()=>{if(!UNLOCKED&&ytReady){const st=yt.getPlayerState();if(st!==1&&st!==3){REVEAL=true;openFull();toast('Tapni na video da krene (samo prvi put)',4500)}}},3000)}
-async function loadFor(s){let v=s.ytId||s.id;
-  if(!s.achk&&!s.topic&&!s.aud&&D.settings.yt){s.achk=1;try{const a=await findAudio({artist:s.itA||s.artist,title:s.itT||s.title});if(a&&a.id!==s.id&&aScore(a)>aScore(s)){s.ytId=a.id;v=a.id}}catch(e){console.warn(e)}
+async function loadFor(s){const pseudo=s.id.startsWith('it:');let v=s.ytId||(pseudo?null:s.id);
+  if((!v||(!s.achk&&!s.topic&&!s.aud))&&D.settings.yt){s.achk=1;try{const a=await findAudio({artist:s.itA||s.artist,title:s.itT||s.title});if(a&&(!v||(a.id!==s.id&&aScore(a)>aScore(s)))){s.ytId=a.id;v=a.id}}catch(e){console.warn(e);if(!v)toast('Greška: '+e.message,4000)}
     if(D.songs[s.id])save();if(curId()!==s.id)return}
+  if(!v){if(!D.settings.yt){toast('Za ovu pesmu treba YouTube ključ (Podešavanja)',4000);P.playing=false;updPlayIcons();return}toast('Nisam našao ovu pesmu na YouTube-u, preskačem');setTimeout(()=>{if(curId()===s.id)next(true)},1200);return}
   if(ytReady)yt.loadVideoById(v);else PENDING=v}
 function nextIdx(from){let k=from+1;while(k<P.queue.length&&isDis(P.queue[k]))k++;return k<P.queue.length?k:-1}
 function next(auto){if(P.i<0)return;
@@ -536,10 +554,10 @@ function go(n,a){STACK.push({...V,y:scrollY});V={n,a};render('push');scrollTo(0,
 function back(){const p=STACK.pop()||{n:'home',a:null};V={n:p.n,a:p.a};render('pop2');scrollTo(0,p.y||0)}
 function tab(n){if(V.n===n&&!STACK.length){scrollTo({top:0,behavior:'smooth'});return}haptic();STACK=[];V={n,a:null};render('vin');scrollTo(0,0)}
 function render(anim){let h='';
-  if(V.n==='home')h=homeV();else if(V.n==='search')h=searchV();else if(V.n==='lib')h=libV();else if(V.n==='list')h=listV(V.a);else if(V.n==='settings')h=setV();
+  if(V.n==='home')h=homeV();else if(V.n==='search')h=searchV();else if(V.n==='lib')h=libV();else if(V.n==='list')h=listV(V.a);else if(V.n==='settings')h=setV();else if(V.n==='artist')h=artistV(V.a);else if(V.n==='album')h=albumV(V.a);
   const A=$('#app');A.innerHTML=h;A.classList.remove('vin','push','pop2');if(anim){void A.offsetWidth;A.classList.add(anim===1?'vin':anim);if(anim!=='vin'&&anim!==1)A.classList.add('vin')}
   $('#tbT').textContent=($('#app h1')?.textContent)||'';onScroll();if(V.n==='home')afterHome()
-  const t=['list','settings'].includes(V.n)?(STACK[0]?.n||'home'):V.n;
+  const t=['list','settings','artist','album'].includes(V.n)?(STACK[0]?.n||'home'):V.n;
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));updMini()}
 
 function rows(ids,ctx){ids=ids.filter(id=>S(id)&&!isDis(id));LISTS[ctx]=ids;warm(ids);return ids.map((id,i)=>{const s=S(id),lk=D.liked.includes(id);
@@ -641,6 +659,57 @@ function setV(){const s=D.settings;return`<button class="ib" onclick="back()" st
   <p class="muted" style="margin-top:14px;font-size:12px">Omoti albuma: iTunes · Tekstovi: lrclib.net</p>`}
 function saveSet(){D.settings.yt=$('#sYt').value.trim();D.settings.gemini=$('#sGm').value.trim();D.settings.model=$('#sMd').value.trim()||DEF_SET.model;save();toast('Sačuvano');back()}
 
+/* ---------- Stranica izvođača i albuma (iTunes + AI) ---------- */
+const ART={},ALB={},AIMG={};
+const mainArtist=a=>String(a||'').split(/\s*(?:,|&|\bfeat\.?|\bft\.?|\sx\s|\swith\s)\s*/i)[0].trim()||String(a||'');
+function goArtist(id){const s=S(id);if(!s)return;const n=mainArtist(s.itA||s.artist);if(!n)return;if(FULL)closeFull();haptic();go('artist',n)}
+async function itGet(q){const r=await fetch('https://itunes.apple.com/'+q);return(await r.json()).results||[]}
+const artMatch=(x,name)=>{const a=norm(x.artistName),n=norm(name);return a===n||a.startsWith(n+' ')||a.includes(n)};
+function itSong(x){const ex=Object.values(D.songs).find(s=>s.itId===x.trackId);if(ex)return ex.id;const id='it:'+x.trackId;
+  if(!S(id))TMP[id]={id,title:x.trackName,artist:x.artistName,vibes:[],cover:(x.artworkUrl100||'').replace(/\d+x\d+bb/,'600x600bb')||null,itA:x.artistName,itT:x.trackName,itId:x.trackId};return id}
+async function artistData(name){if(ART[name])return ART[name];
+  const q=c=>Promise.all([itGet(`search?entity=song&attribute=artistTerm&limit=60${c}&term=${enc(name)}`),itGet(`search?entity=album&attribute=artistTerm&limit=60${c}&term=${enc(name)}`)]);
+  let[so,al]=await q('');so=so.filter(x=>artMatch(x,name));al=al.filter(x=>artMatch(x,name));
+  if(so.length<5){try{let[s2,a2]=await q('&country=rs');s2=s2.filter(x=>artMatch(x,name));if(s2.length>so.length){so=s2;al=a2.filter(x=>artMatch(x,name))}}catch(e){}}
+  const seen=new Set(),songs=[];for(const x of so){const k=norm(x.trackName.replace(/\s*[\(\[].*$/,''));if(seen.has(k)||(VER.test(x.trackName)&&so.length>15))continue;seen.add(k);songs.push(x);if(songs.length>=12)break}
+  const sa=new Set(),albums=[];for(const x of al.sort((a,b)=>(b.trackCount>3)-(a.trackCount>3)||String(b.releaseDate).localeCompare(a.releaseDate))){const k=norm(x.collectionName.replace(/\s*[\(\[-].*$/,''));if(sa.has(k))continue;sa.add(k);albums.push(x);if(albums.length>=12)break}
+  const img=(songs[0]||albums[0])?.artworkUrl100?.replace(/\d+x\d+bb/,'800x800bb')||null;
+  return ART[name]={songs:songs.map(itSong),albums,img,genre:(songs[0]||albums[0])?.primaryGenreName||'',name:(songs[0]||albums[0])?.artistName||name}}
+async function artistAI(name){const c=D.artists[name];if(c&&c.bio)return c;if(!D.settings.gemini)return null;
+  const j=await gemini(`Napiši kratak opis muzičkog izvođača "${name}" na srpskom jeziku (latinica), 2–3 rečenice: odakle je, žanr i po čemu je najpoznatiji. Ako nisi siguran ko je, reci to kratko i ne izmišljaj. Zatim navedi 8 sličnih izvođača (stvarnih). Vrati samo JSON {"bio":"...","similar":["..."]}.`);
+  D.artists[name]={bio:String(j.bio||''),similar:(j.similar||[]).slice(0,8).map(String),t:Date.now()};save();return D.artists[name]}
+function artistV(name){const d=ART[name];
+  if(!d){artistData(name).then(()=>{if(V.n==='artist'&&V.a===name)render()}).catch(e=>{toast('Greška: '+e.message,4000)});
+    return`<div class="ahero"><div class="aimg sk1"></div><div class="agrad"></div><button class="ib aback" onclick="back()">${I('back','lg')}</button><h1 class="aname">${esc(name)}</h1></div><div style="margin-top:18px">${Array.from({length:6},()=>'<div class="sk"><b style="width:48px;height:48px"></b><div style="flex:1"><b style="height:13px;width:62%"></b><b style="height:11px;width:38%;margin-top:7px"></b></div></div>').join('')}</div>`}
+  const mine=Object.values(D.songs).filter(s=>!isDis(s.id)&&!s.id.startsWith('it:')&&norm(s.itA||s.artist).includes(norm(name))).map(s=>s.id);
+  let o=`<div class="ahero">${d.img?`<img class="aimg" src="${d.img}" alt="">`:'<div class="aimg"></div>'}<div class="agrad"></div><button class="ib aback" onclick="back()">${I('back','lg')}</button><h1 class="aname">${esc(d.name)}</h1></div>
+   <div class="row between" style="margin:14px 0 4px"><div class="muted">${esc(d.genre)}${d.songs.length?` · ${d.songs.length} popularnih pesama`:''}</div>
+   <div class="row"><button class="ib tog2" onclick="haptic();P.shuffle=true;playCtx('art',Math.random()*(LISTS.art||[]).length|0)">${I('shuffle')}</button><button class="pbtn" onclick="haptic();P.shuffle=false;playCtx('art',0)">${I('play')}</button></div></div>`;
+  o+=d.songs.length?`<h2>Popularno</h2><div class="num">${rows(d.songs.slice(0,10),'art')}</div>`:'<p class="muted" style="margin-top:20px">Nisam našao pesme ovog izvođača u muzičkom katalogu.</p>';
+  if(d.albums.length)o+=`<h2>Albumi i singlovi</h2><div class="hs">${d.albums.map((a,i)=>`<button class="card" style="--i:${Math.min(i,6)}" onclick="go('album','${a.collectionId}')"><img src="${a.artworkUrl100.replace(/\d+x\d+bb/,'400x400bb')}" alt="" loading="lazy"><div class="t">${esc(a.collectionName)}</div><div class="s">${(a.releaseDate||'').slice(0,4)} · ${a.trackCount>3?'Album':'Singl'}</div></button>`).join('')}</div>`;
+  const ai=D.artists[name];
+  o+=`<h2>O izvođaču</h2><div class="abio" id="abio">${ai&&ai.bio?esc(ai.bio)+'<div class="aitag">'+I('sparkle')+'Opis napisao AI</div>':D.settings.gemini?'<div class="sk"><div style="flex:1"><b style="height:12px;width:95%"></b><b style="height:12px;width:88%;margin-top:8px"></b><b style="height:12px;width:60%;margin-top:8px"></b></div></div>':'<span class="muted">Dodaj Gemini ključ u Podešavanjima da AI napiše opis i predloži slične izvođače.</span>'}</div>`;
+  o+=`<div id="asimW">${ai&&ai.similar?.length?simHTML(ai.similar):''}</div>`;
+  if(mine.length)o+=`<h2>U tvojoj biblioteci</h2>${rows(mine.slice(0,20),'artmine')}`;
+  setTimeout(()=>fillAI(name),50);return o}
+function simHTML(list){setTimeout(()=>list.forEach((n,k)=>setTimeout(()=>artImg(n),k*250)),100);
+  return`<h2>Slični izvođači</h2><div class="hs">${list.map((n,i)=>`<button class="card acard" style="--i:${Math.min(i,6)}" onclick="go('artist',this.dataset.n)" data-n="${esc(n)}"><img data-a="${esc(n)}" src="${AIMG[n]||PH}" alt=""><div class="t">${esc(n)}</div><div class="s">Izvođač</div></button>`).join('')}</div>`}
+async function artImg(n){if(AIMG[n]===undefined){try{const r=await itGet(`search?entity=song&attribute=artistTerm&limit=3&term=${enc(n)}`);AIMG[n]=r[0]?r[0].artworkUrl100.replace(/\d+x\d+bb/,'300x300bb'):PH}catch(e){return}}
+  document.querySelectorAll('img[data-a]').forEach(im=>{if(im.dataset.a===n)im.src=AIMG[n]})}
+async function fillAI(name){const c=D.artists[name];if(c&&c.bio)return;try{const ai=await artistAI(name);if(!ai||V.n!=='artist'||V.a!==name)return;
+  const b=$('#abio');if(b){b.innerHTML=esc(ai.bio)+'<div class="aitag">'+I('sparkle')+'Opis napisao AI</div>';b.classList.add('fadein')}const w=$('#asimW');if(w&&ai.similar.length){w.innerHTML=simHTML(ai.similar);w.classList.add('fadein')}}
+  catch(e){const b=$('#abio');if(b)b.innerHTML='<span class="muted">AI opis trenutno nije dostupan.</span>'}}
+function albumV(cid){const d=ALB[cid];
+  if(!d){itGet(`lookup?id=${cid}&entity=song`).then(r=>{const c=r.find(x=>x.wrapperType==='collection')||{};ALB[cid]={c,songs:r.filter(x=>x.wrapperType==='track').sort((a,b)=>(a.discNumber-b.discNumber)||(a.trackNumber-b.trackNumber)).map(itSong)};if(V.n==='album'&&V.a===cid)render()}).catch(e=>toast('Greška: '+e.message,4000));
+    return`<button class="ib" onclick="back()" style="color:#fff;margin-left:-10px">${I('back','lg')}</button><div class="albh"><div class="albc sk1"></div></div>`}
+  const c=d.c,ctx='alb';
+  return`<button class="ib" onclick="back()" style="color:#fff;margin-left:-10px">${I('back','lg')}</button>
+   <div class="albh"><img class="albc" src="${(c.artworkUrl100||'').replace(/\d+x\d+bb/,'600x600bb')}" alt=""></div>
+   <h1 style="margin-bottom:6px">${esc(c.collectionName||'Album')}</h1>
+   <div class="row between"><div><div class="alink" style="font-weight:700" data-n="${esc(mainArtist(c.artistName))}" onclick="go('artist',this.dataset.n)">${esc(c.artistName||'')}</div><div class="muted" style="font-size:13px">${c.trackCount>3?'Album':'Singl'} · ${(c.releaseDate||'').slice(0,4)} · ${d.songs.length} pesama</div></div>
+   <div class="row"><button class="ib tog2" onclick="haptic();P.shuffle=true;playCtx('${ctx}',Math.random()*(LISTS['${ctx}']||[]).length|0)">${I('shuffle')}</button><button class="pbtn" onclick="haptic();P.shuffle=false;playCtx('${ctx}',0)">${I('play')}</button></div></div>
+   <div style="margin-top:14px">${rows(d.songs,ctx)}</div>`}
+
 /* ---------- Vibe miks ---------- */
 async function vibeMix(v){const vb=VIBES[v];if(BUSY)return;
   const mine=shuf(Object.values(D.songs).filter(s=>s.vibes?.includes(v)&&!isDis(s.id)).map(s=>s.id)).slice(0,7);
@@ -676,6 +745,7 @@ function menu(id,ctx){if(!id)return;const s=S(id),lk=D.liked.includes(id),vib=D.
   <button class="opt" onclick="closeSheet();similarTo('${id}',true)">${I('sparkle')}Pronađi slične</button>
   <button class="opt" onclick="enqueue('${id}')">${I('nextup')}Pusti sledeće</button>
   <button class="opt" onclick="pickPl('${id}')">${I('addpl')}Dodaj u plejlistu</button>
+  <button class="opt" onclick="closeSheet();goArtist('${id}')">${I('mic')}Idi na izvođača</button>
   ${ctx.startsWith('pl_')?`<button class="opt" onclick="rmFromPl('${ctx}','${id}')">${I('trash')}Ukloni iz ove plejliste</button>`:''}
   <div style="padding:14px 4px"><div class="muted" style="margin-bottom:6px">Vibe oznake (ulaze u tvoje mikseve)</div>
   ${Object.entries(VIBES).map(([k,v])=>`<button class="chip${vib.includes(k)?' on':''}" onclick="tagV('${id}','${k}',this)"><i class="dot" style="background-image:${v.c}"></i>${v.n}</button>`).join('')}</div>
@@ -695,7 +765,8 @@ function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReade
   D.settings=Object.assign({},D.settings,{yt:keys.yt,gemini:keys.gemini});save();render();toast('Uvezeno')}catch(e){toast('Neispravan fajl')}inp.value=''};r.readAsText(f)}
 
 /* ---------- iOS: traka na vrhu, dugi pritisak, povlačenje nadole ---------- */
-function onScroll(){$('#topbar').classList.toggle('show',scrollY>44&&!!$('#tbT').textContent)}
+function onScroll(){const ai=$('.aimg');if(ai)ai.style.transform=`translateY(${Math.min(scrollY,400)*.45}px) scale(${1+Math.min(scrollY,300)/1500})`;const ah=$('.ahero .aname');if(ah)ah.style.opacity=Math.max(0,1-scrollY/220);
+  $('#topbar').classList.toggle('show',scrollY>44&&!!$('#tbT').textContent)}
 addEventListener('scroll',onScroll,{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true}); // :active na iOS-u
 (()=>{let T=null,el=null,x0,y0,fired=false;
