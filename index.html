@@ -160,7 +160,7 @@ body.drag #full{transition:none!important}
 .likedc{background:linear-gradient(135deg,#450af5,#8e8ee5)!important;color:#fff}.likedc .ic{width:40%;height:40%;filter:drop-shadow(0 4px 10px #0005)}
 .tile .likedc .ic{width:24px;height:24px}.cov .ic{width:45%;height:45%}
 /* ---- vibe ilustracije ---- */
-.vibe .ill{position:absolute;right:6px;bottom:4px;width:64px;height:64px;filter:drop-shadow(0 6px 10px #0006)}.ill svg{width:100%;height:100%;overflow:visible}
+.vibe .ill{position:absolute;right:6px;bottom:2px;width:80px;height:80px;filter:drop-shadow(0 6px 10px #0006)}.ill svg{width:100%;height:100%;overflow:visible}
 .ill *{transform-box:fill-box;transform-origin:center}
 .moon{animation:sway 5s ease-in-out infinite}@keyframes sway{50%{transform:rotate(-10deg) translateY(-2px)}}
 .moon path{filter:drop-shadow(0 0 6px #ffe7a3aa)}
@@ -679,13 +679,13 @@ function menu(id,ctx){if(!id)return;const s=S(id),lk=D.liked.includes(id),vib=D.
   ${ctx.startsWith('pl_')?`<button class="opt" onclick="rmFromPl('${ctx}','${id}')">${I('trash')}Ukloni iz ove plejliste</button>`:''}
   <div style="padding:14px 4px"><div class="muted" style="margin-bottom:6px">Vibe oznake (ulaze u tvoje mikseve)</div>
   ${Object.entries(VIBES).map(([k,v])=>`<button class="chip${vib.includes(k)?' on':''}" onclick="tagV('${id}','${k}',this)"><i class="dot" style="background-image:${v.c}"></i>${v.n}</button>`).join('')}</div>
-  <button class="opt" style="border:0;text-align:center;color:var(--sub)" onclick="closeSheet()">Zatvori</button>`)}
+  <button class="opt" style="border:0;justify-content:center;color:var(--sub)" onclick="closeSheet()">Zatvori</button>`)}
 function pickPl(id){sheet(`<h2 style="margin-top:0">Dodaj u plejlistu</h2><button class="opt" onclick="const p=newPl(true);if(p)addToPl(p.id,'${id}')">${I('plus')}Nova plejlista</button>`+
   D.playlists.map(p=>`<button class="opt" onclick="addToPl('${p.id}','${id}')">${esc(p.name)} <span class="muted">· ${p.songs.length}</span></button>`).join('')+
-  `<button class="opt" style="border:0;text-align:center;color:var(--sub)" onclick="closeSheet()">Zatvori</button>`)}
+  `<button class="opt" style="border:0;justify-content:center;color:var(--sub)" onclick="closeSheet()">Zatvori</button>`)}
 function showQueue(){const up=P.queue.map((id,k)=>({id,k})).slice(P.i).filter(x=>!isDis(x.id));
   sheet(`<h2 style="margin-top:0">Red čekanja</h2>`+up.map(({id,k})=>{const s=S(id);return`<div class="song${k===P.i?' playing':''}" onclick="playAt(${k});closeSheet()"><img src="${art(id)}"><div class="meta"><div class="t">${esc(s?.itT||s?.title)}</div><div class="s">${esc(s?.itA||s?.artist)}</div></div></div>`}).join('')+
-  `<button class="opt" style="border:0;text-align:center;color:var(--sub)" onclick="closeSheet()">Zatvori</button>`)}
+  `<button class="opt" style="border:0;justify-content:center;color:var(--sub)" onclick="closeSheet()">Zatvori</button>`)}
 
 /* ---------- Rezervna kopija ---------- */
 function exportData(){const data={...D,settings:{model:D.settings.model}};const b=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
