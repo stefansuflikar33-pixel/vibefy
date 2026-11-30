@@ -436,7 +436,7 @@ async function recommend(seedIds,n,tg){const seeds=seedIds.map(id=>S(id)).filter
   const known=new Set([...seedIds,...D.liked,...D.disliked]);let out=[],an={};const single=seeds.length===1,sd=seeds[0];
   if(D.settings.gemini){try{
     const prompt=single?`Ti si iskusan muzički kurator i DJ. Korisnik upravo sluša: ${label(sd)}${sd.bpm?` (oko ${sd.bpm} BPM)`:''}.`+(tg&&tg.bpm?` Ceo niz treba da drži tempo oko ${tg.bpm} BPM i energiju ${tg.en||'istu'}/10.`:'')+
-        SIMRULES+`Predloži ${n+8} drugih pesama (ne ovu).`+HITS+avoidTxt()+skipTxt()+JSIM
+        SIMRULES+(tg&&tg.ex&&tg.ex.length?`Ove pesme su već puštene — NE ponavljaj ih: ${tg.ex.join('; ')}\n`:'')+`Predloži ${n+8} drugih pesama (ne ovu).`+HITS+avoidTxt()+skipTxt()+JSIM
       :`Ti si iskusan muzički kurator i DJ. Korisniku se sviđaju ove pesme:\n${seeds.map(label).join('\n')}\n`+topTxt()+avoidTxt()+skipTxt()+
         `Razmisli pažljivo: za svaku predloženu pesmu odredi na koju od ovih liči i drži njen žanr, tempo (±10 BPM), energiju, raspoloženje i jezik. Najviše 2 pesme istog izvođača. Predloži ${n+6} drugih pesama vrlo sličnog zvuka i atmosfere (ne iste pesme).`+HITS+JSIM;
     const j=await gemini(prompt,.5,single?2048:1024);let L=aiList(j);an=j.analiza||j.analysis||{};
@@ -492,7 +492,7 @@ async function loadFor(s){const pseudo=s.id.startsWith('it:');let v=s.ytId||(pse
 let XBUSY=false,WAITX=false;
 /* kraj reda posle "Pusti slične": dodaj još 6 u istom tempu */
 async function extendRadio(){if(XBUSY||!P.radio||P.i<0)return;XBUSY=true;const R0=P.radio;let got=0;
-  try{const recs=await recommend([curId()],6,R0);if(P.radio!==R0)return;recs.forEach(s=>keep(s));const nw=recs.map(s=>s.id).filter(x=>!P.queue.includes(x));got=nw.length;
+  try{const recs=await recommend([curId()],6,{...R0,ex:P.queue.map(S).filter(Boolean).map(label).slice(-20)});if(P.radio!==R0)return;recs.forEach(s=>keep(s));const nw=recs.map(s=>s.id).filter(x=>!P.queue.includes(x));got=nw.length;
     if(got){P.queue.push(...nw);P.orig=[...P.queue];save();updFull();cover(nw[0])}}
   catch(e){console.warn(e)}finally{XBUSY=false;if(WAITX){WAITX=false;hideToast();const k=nextIdx(P.i);if(got&&k>=0)playAt(k);else{P.playing=false;updPlayIcons()}}}}
 function nextIdx(from){let k=from+1;while(k<P.queue.length&&isDis(P.queue[k]))k++;return k<P.queue.length?k:-1}
