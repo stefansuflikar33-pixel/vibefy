@@ -401,7 +401,7 @@ async function ytSearch(q,max=15,dur){const k=D.settings.yt;if(!k)throw new Erro
   let u=`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoCategoryId=10&maxResults=${max}&q=${enc(q)}&key=${enc(k)}`;
   if(dur)u+='&videoDuration='+dur;
   const r=await fetch(u);const j=await r.json();
-  if(j.error)throw new Error(j.error.errors?.[0]?.reason==='quotaExceeded'?'Dnevni YouTube limit je potrošen (resetuje se sutra)':j.error.message);
+  if(j.error)throw new Error(/quota/i.test((j.error.errors?.[0]?.reason||'')+' '+j.error.message)?'Dnevni YouTube limit je potrošen (resetuje se oko 9h ujutru)':j.error.message);
   return(j.items||[]).map(it=>mk(it.id.videoId,dec(it.snippet.title),dec(it.snippet.channelTitle),it.snippet.description)).filter(s=>!isDis(s.id))}
 async function fromLink(id){if(S(id))return S(id);
   try{const r=await fetch('https://noembed.com/embed?url='+enc('https://www.youtube.com/watch?v='+id));const j=await r.json();if(j.title)return mk(id,j.title,j.author_name)}catch(e){}
@@ -764,6 +764,8 @@ function histPlay(id){addHist({id});playList([id]);drawSearch()}
 /* pretraga po muzici (audio verzije + iTunes katalog za omote) */
 async function audioSearch(q){try{const r=await dz('search?limit=25&q='+enc(q));const seen=new Set(),L=[];
     for(const t of r.data||[]){if(t.readable===false)continue;const id=dzSong(t);if(seen.has(id))continue;seen.add(id);L.push(S(id))}if(L.length){const nq=norm(q),top=x=>nq.includes(norm(mainArtist(x.itA||x.artist)))?0:1;return L.map((x,k)=>[x,k]).sort((a,b)=>top(a[0])-top(b[0])||a[1]-b[1]).map(x=>x[0]).slice(0,20)}}catch(e){console.warn(e)}
+  /* rezerva bez YouTube kvote: iTunes katalog */
+  try{const its=await itSearch(q,25);const seen=new Set(),L=[];for(const x of its){const id=itSong(x);if(!seen.has(id)){seen.add(id);L.push(S(id))}}if(L.length)return L.slice(0,20)}catch(e){console.warn(e)}
   return ytAudioSearch(q)}
 async function ytAudioSearch(q){const[ys,its]=await Promise.all([ytSearch(q,20),itSearch(q).catch(()=>[])]);
   for(const s of ys){const k=S(s.id);if(k&&k.cover!==undefined){Object.assign(s,{cover:k.cover,itA:k.itA,itT:k.itT,itId:k.itId});continue}const it=pickIt(s,its);if(it)applyIt(s,it)}
@@ -837,7 +839,7 @@ function setV(){const s=D.settings;return`<button class="ib" onclick="back()" st
   <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn" onclick="copyBrave()">Kopiraj Brave link</button><a class="btn2" href="icon.png" target="_blank" style="color:#fff;text-decoration:none">Otvori ikonicu</a></div>
   <p class="muted" style="margin-top:6px;font-size:12px">Ikonicu otvori, pritisni je duže → Sačuvaj u Fotografije.</p>
   <h2>Brave podešavanja</h2><p class="muted">• Brave → Settings → Media → uključi <b>Background Audio</b>.<br>• Shields (lav ikonica) neka budu uključeni za ovaj sajt.</p>
-  <p class="muted" style="margin-top:14px;font-size:12px">Katalog: Deezer i iTunes · Tekstovi: lrclib.net</p>`}
+  <p class="muted" style="margin-top:14px;font-size:12px">Katalog: Deezer i iTunes · Tekstovi: lrclib.net · Verzija 30.11. (3)</p>`}
 async function checkAI(){const g=$('#sGm').value.trim(),m=$('#sMd').value.trim()||DEF_SET.model;if(!g){toast('Upiši Gemini ključ');return}
   const old={gemini:D.settings.gemini,model:D.settings.model};D.settings.gemini=g;D.settings.model=m;toast('Proveravam AI…',15000);
   const res=[];for(const md of[...new Set([m,LITE])]){try{await gemini('Vrati samo JSON {"ok":true}',0,0,md);res.push(md+': radi ✓');D.aiq=Object.assign({},D.aiq,{[md]:0})}
