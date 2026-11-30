@@ -82,6 +82,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#fff
 .opt{display:block;width:100%;text-align:left;padding:14px 4px;font-size:16px;border-bottom:1px solid #383838}
 .chip{display:inline-block;padding:7px 12px;border-radius:999px;background:#2a2a2a;margin:4px 6px 4px 0;font-size:14px}
 .chip.on{background:var(--acc);color:#000}
+.topres{display:block;width:100%;text-align:left;background:var(--card);border-radius:8px;padding:18px;margin:6px 0 4px}.topres img{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 8px 24px #0006}.topres b{display:block;font-size:28px;margin:14px 0 6px;letter-spacing:-.5px}.topres .chip{margin:0;background:#121212;font-size:13px}
 .tgl{display:flex;gap:12px;align-items:flex-start;margin:4px 0 16px;color:var(--sub);font-size:14px;line-height:1.35}.tgl input{width:20px;height:20px;flex:none;accent-color:var(--acc);margin-top:1px}
 .tcov img.tim{width:56px;height:56px;object-fit:cover;display:block}.tcov.rnd{border-radius:50%}.lctl{margin:4px 0 10px}.lctl .chip{border:0;color:inherit}
 #ytwrap{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:35;border-radius:8px;overflow:hidden}
@@ -742,10 +743,10 @@ function homeV(){const h=new Date().getHours(),g=h<5?'Laku noć':h<12?'Dobro jut
     if(bi.length)o+=`<div class="sec" style="--i:${i++}"><h2>Pošto ti se sviđa „${esc(S(b.seed).itT||S(b.seed).title)}"</h2>${cards(bi,'bec',120)}</div>`}
   o+=`<div class="sec" style="--i:${i++}"><h2>Tvoja biblioteka</h2>${plCards()}</div>`;
   return o}
-function searchV(){return`<h1>Pretraga</h1><form onsubmit="doSearch(event)"><input id="q" class="search" type="search" enterkeyhint="search" placeholder="Pesma, izvođač ili YouTube link" value="${esc(LASTQ)}" oninput="if(!this.value.trim()&&!SEARCHING){LASTQ='';RESULTS=[];drawSearch()}"></form>
+function searchV(){return`<h1>Pretraga</h1><form onsubmit="doSearch(event)"><input id="q" class="search" type="search" enterkeyhint="search" placeholder="Pesma, izvođač ili YouTube link" value="${esc(LASTQ)}" oninput="if(!this.value.trim()&&!SEARCHING){LASTQ='';RESULTS=[];SART=null;drawSearch()}"></form>
   <div id="sBody" style="margin-top:12px">${searchBody()}</div>`}
 function searchBody(){if(SEARCHING)return Array.from({length:7},()=>'<div class="sk"><b style="width:48px;height:48px"></b><div style="flex:1"><b style="height:13px;width:62%"></b><b style="height:11px;width:38%;margin-top:7px"></b></div></div>').join('');
-  if(RESULTS.length)return rows(RESULTS.map(s=>s.id),'search');
+  if(RESULTS.length||SART)return topRes()+(RESULTS.length?(SART?'<h2 style="margin-top:18px">Pesme</h2>':'')+rows(RESULTS.map(s=>s.id),'search'):'');
   const H=D.shist.filter(e=>e.q||(S(e.id)&&!isDis(e.id)));
   if(H.length)return`<h2 style="margin-top:14px">Nedavne pretrage</h2>`+H.map(e=>{const k=esc(e.q?'q:'+e.q:'s:'+e.id);
     if(e.q)return`<div class="song hrow"><div class="hq" onclick="histQ(this.dataset.q)" data-q="${esc(e.q)}">${I('search')}</div><div class="meta" onclick="histQ(this.dataset.q)" data-q="${esc(e.q)}"><div class="t">${esc(e.q)}</div><div class="s">Pretraga</div></div><button class="ib" aria-label="Ukloni" data-k="${k}" onclick="rmHist(this.dataset.k)">${I('x')}</button></div>`;
@@ -768,8 +769,15 @@ async function ytAudioSearch(q){const[ys,its]=await Promise.all([ytSearch(q,20),
   for(const s of ys){const k=S(s.id);if(k&&k.cover!==undefined){Object.assign(s,{cover:k.cover,itA:k.itA,itT:k.itT,itId:k.itId});continue}const it=pickIt(s,its);if(it)applyIt(s,it)}
   const best=new Map();for(const s of ys){const key=s.itId||s.id,o=best.get(key);if(!o)best.set(key,s);else if(aScore(s)>aScore(o)){Object.assign(s,{cover:o.cover,itA:o.itA,itT:o.itT,itId:o.itId});best.set(key,s)}}
   return[...best.values()].filter(x=>!(x.vid&&!x.itId&&[...best.values()].length>8)).slice(0,15)}
-async function doSearch(e){e.preventDefault();const q=$('#q').value.trim();if(!q)return;LASTQ=q;$('#q').blur();const id=parseId(q);SEARCHING=true;render();
-  try{RESULTS=id?[await fromLink(id)]:await audioSearch(q);RESULTS.forEach(s=>{if(!D.songs[s.id])TMP[s.id]=s});if(!RESULTS.length)toast('Nema rezultata');else if(!id)addHist({q});if(id&&isDis(id))toast('Ovu pesmu si označio sa „Ne sviđa mi se” — vrati je u Biblioteci')}
+let SART=null;
+/* najbolji rezultat kao na Spotify-u: ako upit odgovara izvođaču, on ide prvi */
+async function findArtist(q){try{const r=await dz('search/artist?limit=5&q='+enc(q)),n=norm(q);const L=r.data||[];
+  const a=L.find(x=>norm(x.name)===n)||L.find(x=>n.startsWith(norm(x.name)+' '))||(n.length>=3?L.find(x=>norm(x.name).startsWith(n)&&x.nb_fan>1000):null);
+  if(!a)return null;AIMG[a.name]=AIMG[a.name]||a.picture_big;DZA[a.name]=a.id;return{name:a.name,img:a.picture_big||a.picture_medium}}catch(e){return null}}
+function topRes(){if(!SART)return'';return`<h2 style="margin-top:4px">Najbolji rezultat</h2><button class="topres" data-n="${esc(SART.name)}" onclick="addHist({q:LASTQ});go('artist',this.dataset.n)"><img src="${SART.img||PH}" alt=""><b>${esc(SART.name)}</b><span class="chip">Izvođač</span></button>`}
+async function doSearch(e){e.preventDefault();const q=$('#q').value.trim();if(!q)return;LASTQ=q;$('#q').blur();const id=parseId(q);SEARCHING=true;SART=null;render();
+  const ap=id?null:findArtist(q);
+  try{RESULTS=id?[await fromLink(id)]:await audioSearch(q);SART=ap?await ap:null;RESULTS.forEach(s=>{if(!D.songs[s.id])TMP[s.id]=s});if(!RESULTS.length&&!SART)toast('Nema rezultata');else if(!id)addHist({q});if(id&&isDis(id))toast('Ovu pesmu si označio sa „Ne sviđa mi se” — vrati je u Biblioteci')}
   catch(err){RESULTS=[];toast(err.message==='nokey'?'Dodaj YouTube ključ u Podešavanjima ili nalepi link':'Greška: '+err.message,4000)}
   SEARCHING=false;render()}
 let LTAB='pl';
