@@ -443,7 +443,7 @@ async function genreFill(seeds,need,skip){const out=[];try{
   const meta=await Promise.all(seeds.slice(0,3).map(s=>itSearch((s.itA||s.artist)+' '+String(s.itT||s.title).replace(FT,''),5).then(l=>pickIt(s,l)||l[0]).catch(()=>null)));
   const gs=[...new Set(meta.filter(Boolean).map(x=>x.primaryGenreName).filter(Boolean))].slice(0,2);if(!gs.length)return out;
   const rs=seeds.some(s=>SER.test(label(s)))||meta.some(x=>x&&x.country==='SRB');
-  for(const g of gs){const l=await itGet(`search?entity=song&attribute=genreIndex&limit=60${rs?'&country=rs':''}&term=${enc(g)}`).catch(()=>[]);
+  for(const g of gs){const l=await itGet(`search?entity=song&attribute=genreIndex&limit=200${rs?'&country=rs':''}&term=${enc(g)}`).catch(()=>[]);
     for(const x of shuf(l.filter(x=>x.primaryGenreName===g&&!VER.test(x.trackName)))){const id=itSong(x),so=S(id),k=skey(so);if(skip.has(k))continue;skip.add(k);out.push(so)}}
 }catch(e){console.warn(e)}return out.slice(0,need*3)}
 async function recommend(seedIds,n,tg){const seeds=seedIds.map(id=>S(id)).filter(Boolean);if(!seeds.length)return[];
