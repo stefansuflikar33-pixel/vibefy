@@ -124,11 +124,11 @@ const VIBES={
 
 /* ---------- Podaci (localStorage; Supabase u v2) ---------- */
 const KEY='vibefy_v1';
-const DEF_SET={yt:'',gemini:'',model:'gemini-2.5-flash'};
+const DEF_SET={yt:'',gemini:'',model:'gemini-flash-latest'};
 function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!d||typeof d.songs!=='object')d={songs:{},liked:[],playlists:[],recent:[]};
   d.liked=d.liked||[];d.playlists=d.playlists||[];d.recent=d.recent||[];
-  d.settings=Object.assign({},DEF_SET,d.settings||{});return d}
+  d.settings=Object.assign({},DEF_SET,d.settings||{});if(d.settings.model==='gemini-2.5-flash')d.settings.model=DEF_SET.model;return d}
 let D=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Greška pri čuvanju')}}
 let TMP={};
@@ -151,7 +151,7 @@ async function fromLink(id){if(S(id))return S(id);
   try{const r=await fetch('https://noembed.com/embed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+id));const j=await r.json();if(j.title)return mk(id,j.title,j.author_name)}catch(e){}
   return{id,title:'YouTube pesma',artist:id,vibes:[]}}
 async function gemini(prompt){const s=D.settings;
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(s.model)}:generateContent?key=${encodeURIComponent(s.gemini)}`,{method:'POST',headers:{'Content-Type':'application/json'},
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(s.model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':s.gemini},
     body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:1}})});
   const j=await r.json();if(j.error)throw new Error(j.error.message);
   return JSON.parse(j.candidates[0].content.parts.map(p=>p.text).join(''))}
@@ -258,7 +258,7 @@ function listV(a){let name,ids,extra='';
 function playAll(sh){if(!LIST.length)return;if(sh)P.shuffle=true;else P.shuffle=false;playList(LIST,sh?Math.random()*LIST.length|0:0)}
 function setV(){const s=D.settings;return`<button class="ib" onclick="back()" style="font-size:26px;color:#fff;margin-left:-8px">‹</button><h1>Podešavanja</h1>
   <div class="field"><label>YouTube Data API ključ (pretraga + miksevi)</label><input id="sYt" value="${esc(s.yt)}" placeholder="AIza…" autocomplete="off" autocapitalize="off"></div>
-  <div class="field"><label>Gemini API ključ (AI preporuke, opciono)</label><input id="sGm" value="${esc(s.gemini)}" placeholder="AIza…" autocomplete="off" autocapitalize="off"></div>
+  <div class="field"><label>Gemini API ključ (AI preporuke, opciono)</label><input id="sGm" value="${esc(s.gemini)}" placeholder="AQ… ili AIza…" autocomplete="off" autocapitalize="off"></div>
   <div class="field"><label>Gemini model</label><input id="sMd" value="${esc(s.model)}" autocapitalize="off"></div>
   <button class="btn" onclick="saveSet()">Sačuvaj</button>
   <h2>Kako do ključeva</h2><p class="muted">YouTube: console.cloud.google.com → novi projekat → uključi „YouTube Data API v3" → Credentials → Create API key. Besplatno ~100 pretraga dnevno (jedan AI miks troši oko 10).<br><br>Gemini: aistudio.google.com → Get API key. Besplatni nivo je dovoljan.</p>
