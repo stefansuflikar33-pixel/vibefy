@@ -233,29 +233,31 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('
 let TMP={};
 const S=id=>D.songs[id]||TMP[id];
 const isDis=id=>D.disliked.includes(id);
-function keep(s){if(!s)return null;if(!D.songs[s.id]){D.songs[s.id]={id:s.id,title:s.title,artist:s.artist,vibes:[]};if(s.cover!==undefined)Object.assign(D.songs[s.id],{cover:s.cover,itA:s.itA,itT:s.itT})}return D.songs[s.id]}
+function keep(s){if(!s)return null;if(!D.songs[s.id]){D.songs[s.id]={id:s.id,title:s.title,artist:s.artist,vibes:[]};if(s.cover!==undefined)Object.assign(D.songs[s.id],{cover:s.cover,itA:s.itA,itT:s.itT,itId:s.itId})}return D.songs[s.id]}
 function clean(t){return t.replace(/\s*[\(\[][^\)\]]*(official|video|audio|lyric|visualizer|spot|remaster)[^\)\]]*[\)\]]/gi,'').replace(/\s*\|.*$/,'').trim()}
 function mk(id,raw,channel){const c=clean(raw);let artist=(channel||'').replace(/\s*-\s*Topic$/i,'').replace(/VEVO$/i,'').trim(),title=c;
   const m=c.match(/^(.+?)\s+[-–—]\s+(.+)$/);if(m){artist=m[1].trim();title=m[2].trim()}
-  return{id,title:title||raw,artist,vibes:[]}}
-const art=id=>{const s=S(id);return(s&&s.cover)||thumb(id)};
+  return{id,title:title||raw,artist,vibes:[],topic:/-\s*Topic$/i.test(channel||'')}}
+const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#1f1f1f"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="63" font-size="38" text-anchor="middle" fill="#777">♪</text></svg>');
+const art=id=>{const s=S(id);if(s&&s.cover)return s.cover;if(s&&s.cover===undefined)return PH;return thumb(id)};
 const label=s=>`${s.itA||s.artist} - ${s.itT||s.title}`;
 
 /* ---------- Omot albuma (iTunes) ---------- */
 const COVQ={};
+const FT=/\s*[\(\[]?\b(ft|feat|featuring)\b\.?.*$/i;
+const VER=/\b(remix|version|versión|live|acoustic|urbana|mix|edit|instrumental|karaoke|cover|sped|slowed)(?![a-z])/i;
+function pickIt(s,list){const a=norm(s.artist),t=norm(s.title.replace(FT,''));let best=null,bs=0;
+  for(const x of(list||[])){const xa=norm(x.artistName),full=x.trackName||'',xt=norm(full.replace(/\s*[\(\[].*$/,''));
+    const artistOk=a&&xa&&(xa.includes(a.split(' ')[0])||a.includes(xa.split(' ')[0]));if(!artistOk||!t)continue;
+    let sc=xt===t?3:(xt.startsWith(t)||t.startsWith(xt))?2:(xt.includes(t.split(' ')[0])?1:0);if(!sc)continue;
+    if(VER.test(full)&&!VER.test(s.title))sc-=2.5;if(sc>bs){bs=sc;best=x}}
+  return bs>0?best:null}
+function applyIt(s,it){s.cover=it?it.artworkUrl100.replace(/\d+x\d+bb/,'600x600bb'):null;if(it){s.itA=it.artistName;s.itT=it.trackName;s.itId=it.trackId}}
+async function itSearch(term,limit=25){const r=await fetch(`https://itunes.apple.com/search?entity=song&limit=${limit}&term=`+enc(term));return(await r.json()).results||[]}
 async function cover(id){const s=S(id);if(!s||s.cover!==undefined||COVQ[id])return;COVQ[id]=1;
-  try{const r=await fetch('https://itunes.apple.com/search?entity=song&limit=10&term='+enc(s.artist+' '+s.title.replace(/\s*[\(\[]?\b(ft|feat|featuring)\b\.?.*$/i,'')));const j=await r.json();
-    const a=norm(s.artist),t=norm(s.title.replace(/\s*[\(\[]?\b(ft|feat|featuring)\b\.?.*$/i,''));
-    const VER=/\b(remix|version|versión|live|acoustic|urbana|mix|edit|instrumental|karaoke|cover|sped|slowed)(?![a-z])/i;
-    let best=null,bs=0;
-    for(const x of(j.results||[])){const xa=norm(x.artistName),full=x.trackName||'',xt=norm(full.replace(/\s*[\(\[].*$/,''));
-      const artistOk=a&&(xa.includes(a.split(' ')[0])||a.includes(xa.split(' ')[0]));if(!artistOk||!t)continue;
-      let sc=xt===t?3:(xt.startsWith(t)||t.startsWith(xt))?2:(xt.includes(t.split(' ')[0])?1:0);if(!sc)continue;
-      if(VER.test(full)&&!VER.test(s.title))sc-=2.5;if(sc>bs){bs=sc;best=x}}
-    const it=bs>0?best:null;
-    s.cover=it?it.artworkUrl100.replace(/\d+x\d+bb/,'600x600bb'):null;if(it){s.itA=it.artistName;s.itT=it.trackName}
+  try{const it=pickIt(s,await itSearch(s.artist+' '+s.title.replace(FT,''),10));applyIt(s,it)
     if(D.songs[id])save();
-    if(s.cover)document.querySelectorAll(`img[data-c="${id}"]`).forEach(im=>im.src=s.cover);
+    document.querySelectorAll(`img[data-c="${id}"]`).forEach(im=>im.src=art(id));
   }catch(e){delete COVQ[id];return}
   if(curId()===id){setMS(s);updMini()}if(FULL)updFull()}
 
@@ -454,7 +456,7 @@ function render(anim){let h='';
   const t=['list','settings'].includes(V.n)?(STACK[0]?.n||'home'):V.n;
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));updMini()}
 
-function rows(ids,ctx){ids=ids.filter(id=>S(id)&&!isDis(id));LISTS[ctx]=ids;return ids.map((id,i)=>{const s=S(id),lk=D.liked.includes(id);
+function rows(ids,ctx){ids=ids.filter(id=>S(id)&&!isDis(id));LISTS[ctx]=ids;warm(ids);return ids.map((id,i)=>{const s=S(id),lk=D.liked.includes(id);
   const cur=curId()===id;
   return`<div class="song${cur?' playing':''}" data-lp="${id}|${ctx}" style="--i:${Math.min(i,14)}"><img class="fade" data-c="${id}" src="${art(id)}" loading="lazy" onload="this.classList.add('ld')" onclick="playCtx('${ctx}',${i})">
   <div class="meta" onclick="playCtx('${ctx}',${i})"><div class="t">${cur?'<span class="eq"><i></i><i></i><i></i></span>':''}${esc(s.itT||s.title)}</div><div class="s">${esc(s.itA||s.artist)}</div></div>
@@ -510,8 +512,13 @@ function homeV(){const h=new Date().getHours(),g=h<5?'Laku noć':h<12?'Dobro jut
 function searchV(){return`<h1>Pretraga</h1><form onsubmit="doSearch(event)"><input id="q" class="search" type="search" enterkeyhint="search" placeholder="Pesma, izvođač ili YouTube link" value="${esc(LASTQ)}"></form>
   <div style="margin-top:12px">${SEARCHING?Array.from({length:7},()=>'<div class="sk"><b style="width:48px;height:48px"></b><div style="flex:1"><b style="height:13px;width:62%"></b><b style="height:11px;width:38%;margin-top:7px"></b></div></div>').join(''):RESULTS.length?rows(RESULTS.map(s=>s.id),'search'):
   `<p class="muted" style="margin-top:20px">${D.settings.yt?'Ukucaj naziv pesme ili izvođača.':'Bez YouTube ključa možeš da nalepiš YouTube link. Za pretragu po nazivu dodaj ključ u ⚙ Podešavanjima.'}</p>`}</div>`}
+/* pretraga po muzici (audio verzije + iTunes katalog za omote) */
+async function audioSearch(q){const[ys,its]=await Promise.all([ytSearch(q+' audio',20),itSearch(q).catch(()=>[])]);
+  for(const s of ys){const k=S(s.id);if(k&&k.cover!==undefined){Object.assign(s,{cover:k.cover,itA:k.itA,itT:k.itT,itId:k.itId});continue}const it=pickIt(s,its);if(it)applyIt(s,it)}
+  const best=new Map();for(const s of ys){const key=s.itId||s.id,o=best.get(key);if(!o)best.set(key,s);else if(s.topic&&!o.topic){Object.assign(s,{cover:o.cover,itA:o.itA,itT:o.itT});best.set(key,s)}}
+  return[...best.values()].slice(0,15)}
 async function doSearch(e){e.preventDefault();const q=$('#q').value.trim();if(!q)return;LASTQ=q;$('#q').blur();const id=parseId(q);SEARCHING=true;render();
-  try{RESULTS=id?[await fromLink(id)]:await ytSearch(q,15);RESULTS.forEach(s=>{if(!D.songs[s.id])TMP[s.id]=s});if(!RESULTS.length)toast('Nema rezultata');if(id&&isDis(id))toast('Ovu pesmu si označio sa ⊖ — vrati je u Biblioteci')}
+  try{RESULTS=id?[await fromLink(id)]:await audioSearch(q);RESULTS.forEach(s=>{if(!D.songs[s.id])TMP[s.id]=s});if(!RESULTS.length)toast('Nema rezultata');if(id&&isDis(id))toast('Ovu pesmu si označio sa ⊖ — vrati je u Biblioteci')}
   catch(err){RESULTS=[];toast(err.message==='nokey'?'Dodaj YouTube ključ u Podešavanjima ili nalepi link':'Greška: '+err.message,4000)}
   SEARCHING=false;render()}
 function libV(){return`<div class="row between"><h1>Biblioteka</h1><button class="btn2" onclick="newPl()">+ Nova plejlista</button></div>`+tileLiked()+D.playlists.map(tilePl).join('')+
