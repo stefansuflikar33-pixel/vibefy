@@ -436,7 +436,7 @@ async function refreshRecs(){if(!D.liked.length){toast('Prvo lajkuj nekoliko pes
 
 /* ---------- Plejer ---------- */
 const P={queue:[],orig:[],i:-1,shuffle:false,repeat:0,playing:false};
-let yt,ytReady=false,PENDING=null,UNLOCKED=false,REVEAL=false,WD,FULL=false,SEEKING=false,SWIPED=false;
+let LOADED=null,yt,ytReady=false,PENDING=null,UNLOCKED=false,REVEAL=false,WD,FULL=false,SEEKING=false,SWIPED=false;
 const curId=()=>P.queue[P.i];
 window.onYouTubeIframeAPIReady=()=>{
   yt=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},
@@ -453,12 +453,12 @@ function playAt(i){while(i<P.queue.length&&isDis(P.queue[i]))i++;const id=P.queu
   setMS(s);updMini();updFull();markPlaying();
   cover(id).then(()=>{if(curId()===id)loadLyrics(id)});if(s.cover!==undefined)loadLyrics(id);
   const nx=P.queue[i+1];if(nx)setTimeout(()=>cover(nx),1500);
-  clearTimeout(WD);WD=setTimeout(()=>{if(!UNLOCKED&&ytReady){const st=yt.getPlayerState();if(st!==1&&st!==3){REVEAL=true;openFull();toast('Tapni na video da krene (samo prvi put)',4500)}}},3000)}
+  clearTimeout(WD);WD=setTimeout(()=>{if(!UNLOCKED&&ytReady&&LOADED===id&&curId()===id){const st=yt.getPlayerState();if(st!==1&&st!==3){REVEAL=true;openFull();toast('Tapni na video da krene (samo prvi put)',4500)}}},3000)}
 async function loadFor(s){const pseudo=s.id.startsWith('it:');let v=s.ytId||(pseudo?null:s.id);
   if((!v||(!s.achk&&!s.topic&&!s.aud))&&D.settings.yt){s.achk=1;try{const a=await findAudio({artist:s.itA||s.artist,title:s.itT||s.title});if(a&&(!v||(a.id!==s.id&&aScore(a)>aScore(s)))){s.ytId=a.id;v=a.id}}catch(e){console.warn(e);if(!v)toast('Greška: '+e.message,4000)}
     if(D.songs[s.id])save();if(curId()!==s.id)return}
   if(!v){if(!D.settings.yt){toast('Za ovu pesmu treba YouTube ključ (Podešavanja)',4000);P.playing=false;updPlayIcons();return}toast('Nisam našao ovu pesmu na YouTube-u, preskačem');setTimeout(()=>{if(curId()===s.id)next(true)},1200);return}
-  if(ytReady)yt.loadVideoById(v);else PENDING=v}
+  LOADED=s.id;if(ytReady)yt.loadVideoById(v);else PENDING=v}
 function nextIdx(from){let k=from+1;while(k<P.queue.length&&isDis(P.queue[k]))k++;return k<P.queue.length?k:-1}
 function next(auto){if(P.i<0)return;
   if(!auto){haptic();try{const c=curId();if(ytReady&&yt.getCurrentTime()<30&&yt.getDuration()>60){D.skips[c]=(D.skips[c]||0)+1;save()}}catch(e){}}
@@ -772,6 +772,7 @@ function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReade
 function onScroll(){const ai=$('.aimg');if(ai)ai.style.transform=`translateY(${Math.min(scrollY,400)*.45}px) scale(${1+Math.min(scrollY,300)/1500})`;const ah=$('.ahero .aname');if(ah)ah.style.opacity=Math.max(0,1-scrollY/220);
   $('#topbar').classList.toggle('show',scrollY>44&&!!$('#tbT').textContent)}
 addEventListener('scroll',onScroll,{passive:true});
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.src&&t.src!==PH&&!t.src.startsWith('data:')){t.src=PH;t.classList.add('ld')}},true);
 document.addEventListener('touchstart',()=>{},{passive:true}); // :active na iOS-u
 (()=>{let T=null,el=null,x0,y0,fired=false;
   const cancel=()=>{clearTimeout(T);T=null;if(el)el.classList.remove('lp-hold');el=null};
