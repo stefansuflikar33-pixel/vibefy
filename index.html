@@ -610,7 +610,7 @@ document.addEventListener('touchstart',()=>{},{passive:true}); // :active na iOS
     setTimeout(()=>{if(T&&el)el.classList.add('lp-hold')},120)});
   document.addEventListener('pointermove',e=>{if(T&&(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8))cancel()},{passive:true});
   ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{if(T)cancel()},{passive:true,capture:true}));
-  document.addEventListener('click',e=>{if(fired){fired=false;e.stopPropagation();e.preventDefault()}},true);
+  document.addEventListener('click',e=>{if(fired&&!e.target.closest('#hap')){fired=false;e.stopPropagation();e.preventDefault()}},true);
   document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-lp]'))e.preventDefault()})})();
 function dragDown(box,canStart,onClose,target){target=target||box;let y0=null,x0,dy=0,act=false,t0;
   const st=(x,y)=>{if(!canStart())return;y0=y;x0=x;dy=0;act=false;t0=Date.now()};
