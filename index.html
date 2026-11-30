@@ -396,11 +396,21 @@ async function ytSearch(q,max=15,dur){const k=D.settings.yt;if(!k)throw new Erro
 async function fromLink(id){if(S(id))return S(id);
   try{const r=await fetch('https://noembed.com/embed?url='+enc('https://www.youtube.com/watch?v='+id));const j=await r.json();if(j.title)return mk(id,j.title,j.author_name)}catch(e){}
   return{id,title:'YouTube pesma',artist:id,vibes:[]}}
-async function gemini(prompt,temp=1,think=0){const s=D.settings;
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${enc(s.model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':s.gemini},
-    body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:Object.assign({responseMimeType:'application/json',temperature:temp},think?{thinkingConfig:{thinkingBudget:think}}:{})})});
-  const j=await r.json();if(j.error){if(think&&/think/i.test(j.error.message||''))return gemini(prompt,temp,0);throw new Error(j.error.message)}
-  return JSON.parse(j.candidates[0].content.parts.map(p=>p.text).join(''))}
+/* Gemini: kad se dnevni besplatni limit glavnog modela potroši, automatski prelazi na Flash-Lite (poseban, veći limit) */
+const LITE='gemini-flash-lite-latest';
+const isQuota=m=>/quota|RESOURCE_EXHAUSTED|rate.?limit|429/i.test(m||'');
+function aiBlocked(m){const u=(D.aiq||{})[m];return u&&Date.now()<u}
+function blockModel(m,msg){const h=/retry in (\d+)h(\d+)m/i.exec(msg||''),mm=/retry in (\d+(?:\.\d+)?)s/i.exec(msg||'');
+  const ms=h?(+h[1]*60+ +h[2])*60000:mm?Math.max(60000,+mm[1]*1000):3600000;D.aiq=Object.assign({},D.aiq,{[m]:Date.now()+ms});save()}
+async function gemini(prompt,temp=1,think=0,only){const s=D.settings;const models=only?[only]:[...new Set([s.model,LITE])];let last='';
+  for(const m of models){if(!only&&aiBlocked(m)){last='QUOTA';continue}
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${enc(m)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':s.gemini},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:Object.assign({responseMimeType:'application/json',temperature:temp},think&&!/lite/i.test(m)?{thinkingConfig:{thinkingBudget:think}}:{})})});
+    const j=await r.json();
+    if(j.error){const msg=j.error.message||'';if(think&&/think/i.test(msg))return gemini(prompt,temp,0,only);
+      if(r.status===429||isQuota(msg)){if(!only)blockModel(m,msg);last='QUOTA';continue}throw new Error(msg)}
+    return JSON.parse(j.candidates[0].content.parts.map(p=>p.text).join(''))}
+  throw new Error(last==='QUOTA'?'Dnevni besplatni AI limit je potrošen (resetuje se oko 9h ujutru)':'AI nije dostupan')}
 const avoidTxt=()=>{const bad=D.disliked.slice(0,30).map(id=>D.songs[id]).filter(Boolean).map(label);return bad.length?`\nKorisniku se NE sviđaju ove pesme — nemoj njih ni pesme slične njima:\n${bad.join('\n')}\n`:''};
 const topTxt=()=>{const t=Object.entries(D.plays).filter(([id])=>D.songs[id]&&!isDis(id)).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([id])=>label(D.songs[id]));return t.length?`\nNajviše sluša (često pušta):\n${t.join('\n')}\n`:''};
 const skipTxt=()=>{const t=Object.entries(D.skips).filter(([id,n])=>n>=2&&D.songs[id]&&!D.liked.includes(id)&&!isDis(id)).slice(0,10).map(([id])=>label(D.songs[id]));return t.length?`\nOve pesme često preskače posle par sekundi — izbegavaj sličan stil:\n${t.join('\n')}\n`:''};
@@ -446,11 +456,11 @@ async function genreFill(seeds,need,skip){const out=[];try{
   for(const g of gs){const l=await itGet(`search?entity=song&attribute=genreIndex&limit=200${rs?'&country=rs':''}&term=${enc(g)}`).catch(()=>[]);
     for(const x of shuf(l.filter(x=>x.primaryGenreName===g&&!VER.test(x.trackName)))){const id=itSong(x),so=S(id),k=skey(so);if(skip.has(k))continue;skip.add(k);out.push(so)}}
 }catch(e){console.warn(e)}return out.slice(0,need*3)}
-async function recommend(seedIds,n,tg){const seeds=seedIds.map(id=>S(id)).filter(Boolean);if(!seeds.length)return[];
+async function recommend(seedIds,n,tg,noAI){const seeds=seedIds.map(id=>S(id)).filter(Boolean);if(!seeds.length)return[];
   const known=new Set([...seedIds,...D.liked,...D.disliked]);let out=[],an={};const single=seeds.length===1,sd=seeds[0];AIERR='';
   const pre=single?[sd.itA||sd.artist]:[];
   const DIV=`\nRAZNOVRSNOST: pesme moraju biti od NAJMANJE ${Math.ceil(n*.6)} RAZLIČITIH izvođača — najviše ${MAXA} pesme istog izvođača${single?' (računajući i izvođača ove pesme)':''}. Ne vraćaj listu jednog izvođača.\n`;
-  if(D.settings.gemini){
+  if(D.settings.gemini&&!noAI){
     const prompt=single?`Ti si iskusan muzički kurator i DJ. Korisnik upravo sluša: ${label(sd)}${sd.bpm?` (oko ${sd.bpm} BPM)`:''}.`+(tg&&tg.bpm?` Ceo niz treba da drži tempo oko ${tg.bpm} BPM i energiju ${tg.en||'istu'}/10.`:'')+
         SIMRULES+DIV+(tg&&tg.ex&&tg.ex.length?`Ove pesme su već puštene — NE ponavljaj ih: ${tg.ex.join('; ')}\n`:'')+`Predloži ${n+12} drugih pesama (ne ovu).`+HITS+avoidTxt()+skipTxt()+JSIM
       :`Ti si iskusan muzički kurator i DJ. Korisniku se sviđaju ove pesme:\n${seeds.map(label).join('\n')}\n`+topTxt()+avoidTxt()+skipTxt()+
@@ -460,8 +470,8 @@ async function recommend(seedIds,n,tg){const seeds=seedIds.map(id=>S(id)).filter
       const B=(tg&&tg.bpm)||+a0.bpm||sd.bpm||0,E=(tg&&tg.en)||+a0.energija||+a0.energy||sd.en||0;an={bpm:B,en:E};
       if(single&&B){const f=L.filter(x=>bpmOk(+x.bpm,B,12)&&(!E||!+x.energy||Math.abs(x.energy-E)<=2));if(f.length>=n)L=f}
       out=out.concat(await resolve(capArtist(L,MAXA,pre).slice(0,n+12),n+4));if(out.length>=n)break}
-    catch(e){AIERR=e.message||String(e);console.warn(e)}}}
-  else AIERR='nema Gemini ključa';
+    catch(e){AIERR=e.message||String(e);console.warn(e);if(/limit/i.test(AIERR))break}}}
+  else if(!noAI)AIERR='nema Gemini ključa';
   const kk=new Set([...seedIds,...D.liked,...D.disliked].map(S).filter(Boolean).map(skey)),seen=new Set(),res=[],cnt={};
   pre.forEach(a=>{const k=norm(mainArtist(a));cnt[k]=(cnt[k]||0)+1});
   const take=list=>{for(const s of list){if(res.length>=n)break;const k=skey(s),a=norm(mainArtist(s.itA||s.artist));
@@ -471,9 +481,9 @@ async function recommend(seedIds,n,tg){const seeds=seedIds.map(id=>S(id)).filter
   res.an=an;return res}
 const okTrack=x=>!x.vid&&!MIXRX.test(x.title)&&(x.topic||x.aud);
 let RBUSY=false;
-async function similarTo(id,play){if(!id)return;if(!D.settings.yt&&play){toast('Za preporuke dodaj YouTube ključ u Podešavanjima',4000);return}
+async function similarTo(id,play,noAI){if(!id)return;if(!D.settings.yt&&play){toast('Za preporuke dodaj YouTube ključ u Podešavanjima',4000);return}
   if(RBUSY){toast('Već tražim preporuke…');return}RBUSY=true;if(play)toast('Tražim slične pesme…',15000);
-  try{const recs=await recommend([id],play?12:3);if(!play)recs.an=null;if(!recs.length){if(play)toast('Nisam našao slične pesme');return}
+  try{const recs=await recommend([id],play?12:3,null,noAI);if(!play)recs.an=null;if(!recs.length){if(play)toast('Nisam našao slične pesme');return}
     recs.forEach(s=>keep(s));D.recs=[...recs.map(s=>s.id),...D.recs.filter(x=>!recs.some(s=>s.id===x))].slice(0,30);if(D.liked.includes(id))D.bec={seed:id,ids:recs.map(s=>s.id)};save();
     const nw=recs.map(s=>s.id).filter(x=>x!==id);
     if(play&&curId()===id){P.queue=[id,...nw];P.orig=[...P.queue];P.i=0;P.radio=recs.an||{};updFull();setTimeout(()=>cover(nw[0]),300);toast(`Na redu: ${pes(nw.length)} sličnog zvuka`)}
@@ -555,7 +565,7 @@ $('#seek').addEventListener('change',()=>{if(ytReady)yt.seekTo($('#seek').value/
 function like(id){if(!id)return;haptic();keep(S(id));const on=!D.liked.includes(id);
   D.liked=on?[id,...D.liked]:D.liked.filter(x=>x!==id);if(on)D.disliked=D.disliked.filter(x=>x!==id);save();render();updFull();
   if(on){if(curId()===id){bump($('#fL'));bump($('#mL'))}bump(document.querySelector(`[data-like="${id}"]`))}
-  if(on){cover(id);if(D.settings.yt)similarTo(id,false)}}
+  if(on){cover(id);similarTo(id,false,true)}}
 function dislike(id){if(!id)return;haptic();keep(S(id));const on=!isDis(id);
   if(on){D.disliked=[id,...D.disliked];D.liked=D.liked.filter(x=>x!==id);D.recs=D.recs.filter(x=>x!==id);toast('Preskačem — neću je puštati ni preporučivati slične')}
   else{D.disliked=D.disliked.filter(x=>x!==id);toast('Vraćeno')}
@@ -749,8 +759,9 @@ function setV(){const s=D.settings;return`<button class="ib" onclick="back()" st
   <p class="muted" style="margin-top:14px;font-size:12px">Omoti albuma: iTunes · Tekstovi: lrclib.net</p>`}
 async function checkAI(){const g=$('#sGm').value.trim(),m=$('#sMd').value.trim()||DEF_SET.model;if(!g){toast('Upiši Gemini ključ');return}
   const old={gemini:D.settings.gemini,model:D.settings.model};D.settings.gemini=g;D.settings.model=m;toast('Proveravam AI…',15000);
-  try{const j=await gemini('Vrati samo JSON {"ok":true}',0,0);toast(j&&j.ok?'AI radi ✓':'AI je odgovorio, ali čudno — probaj ponovo',3500)}
-  catch(e){toast('AI ne radi: '+e.message,6000)}finally{Object.assign(D.settings,old)}}
+  const res=[];for(const md of[...new Set([m,LITE])]){try{await gemini('Vrati samo JSON {"ok":true}',0,0,md);res.push(md+': radi ✓');D.aiq=Object.assign({},D.aiq,{[md]:0})}
+    catch(e){res.push(md+': '+(isQuota(e.message)?'dnevni limit potrošen':e.message.slice(0,80)))}}
+  save();Object.assign(D.settings,old);toast(res.join(' · ')+(res.some(r=>r.includes('✓'))?' — preporuke će raditi':''),7000)}
 function saveSet(){D.settings.yt=$('#sYt').value.trim();D.settings.gemini=$('#sGm').value.trim();D.settings.model=$('#sMd').value.trim()||DEF_SET.model;save();toast('Sačuvano');back()}
 
 /* ---------- Stranica izvođača i albuma (iTunes + AI) ---------- */
