@@ -481,7 +481,7 @@ async function makeDaily(force){const today=new Date().toDateString();
     if(ids.length<12)ids=[...new Set([...ids,...D.recs,...D.recent])];
     ids=ids.filter(id=>D.songs[id]&&!isDis(id));
     const fr=shuf(ids.filter(x=>!base.includes(x))),bs=shuf(base),out=[];
-    while((fr.length||bs.length)&&out.length<15){if(fr.length)out.push(fr.shift());if(bs.length&&out.length%3===2)out.push(bs.shift())}
+    while((fr.length||bs.length)&&out.length<15){if(fr.length)out.push(fr.shift());if(bs.length&&(out.length%3===2||!fr.length))out.push(bs.shift())}
     D.daily={date:today,ids:out};save();if(force)hideToast()}
   finally{DBUSY=false;if(V.n==='home'||(V.n==='list'&&V.a==='daily'))render()}}
 function dailyCard(){
