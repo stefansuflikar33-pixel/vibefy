@@ -46,7 +46,7 @@ nav button.on{color:#fff}
 #mini img{width:40px;height:40px;border-radius:4px;object-fit:cover}
 #mini .bar{position:absolute;left:8px;right:8px;bottom:0;height:2px;background:#ffffff40}
 #mini .bar i{display:block;height:100%;background:#fff;width:0}
-#full{position:fixed;inset:0;background-color:#333;background-image:linear-gradient(rgba(0,0,0,.08) 0,#121212 600px);background-attachment:local;z-index:30;overflow-y:auto;-webkit-overflow-scrolling:touch;
+#full{position:fixed;inset:0;overscroll-behavior:contain;background-color:#333;background-image:linear-gradient(rgba(0,0,0,.08) 0,#121212 600px);background-attachment:local;z-index:30;overflow-y:auto;-webkit-overflow-scrolling:touch;
   transform:translateY(100%);visibility:hidden;transition:transform .42s cubic-bezier(.32,.72,0,1),visibility 0s .42s,background-color .8s ease}
 #full.open{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.32,.72,0,1),visibility 0s,background-color .8s ease}
 #fT,#fA{transition:opacity .25s,transform .25s}#fT.swap,#fA.swap{opacity:0;transform:translateY(6px)}
@@ -77,7 +77,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#fff
 #lyrBody .plain{white-space:pre-wrap;font-size:17px;color:#fff}
 #sheet{position:fixed;inset:0;background:#0000;z-index:40;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;transition:background .3s,visibility 0s .35s}
 #sheet.open{background:#000b;visibility:visible;transition:background .3s,visibility 0s}
-#sheet .box{background:rgba(40,40,40,.92);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + var(--sb));max-height:82vh;overflow:auto;transform:translateY(100%);transition:transform .35s cubic-bezier(.32,.72,0,1)}
+#sheet .box{background:rgba(40,40,40,.92);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + var(--sb));max-height:82vh;overflow:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .35s cubic-bezier(.32,.72,0,1)}
 #sheet.open .box{transform:none}
 .opt{display:block;width:100%;text-align:left;padding:14px 4px;font-size:16px;border-bottom:1px solid #383838}
 .chip{display:inline-block;padding:7px 12px;border-radius:999px;background:#3a3a3a;margin:4px 6px 4px 0;font-size:14px}
@@ -87,7 +87,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#fff
 #toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:13px;color:var(--sub);margin-bottom:6px}
-.field input{width:100%;padding:11px;border-radius:6px;border:1px solid #444;background:#1a1a1a;color:#fff;font-size:15px}
+.field input{width:100%;padding:11px;border-radius:6px;border:1px solid #444;background:#1a1a1a;color:#fff;font-size:16px}
 /* ---- animacije ---- */
 /* iOS opruga: pritisak brzo, otpuštanje sa odskokom */
 .ib,.btn,.btn2,.vibe,.tile,.play,.chip,.opt,nav button,.card,.daily,.pbtn,.gear{transition:transform .55s cubic-bezier(.34,1.56,.64,1),background-color .2s,color .2s,opacity .2s}
@@ -115,6 +115,7 @@ img.fade{opacity:0;transition:opacity .35s}img.fade.ld{opacity:1}
 #topbar{position:fixed;left:0;right:0;top:0;z-index:15;padding:env(safe-area-inset-top) 0 0;height:calc(46px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;
   background:rgba(18,18,18,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-bottom:.5px solid #ffffff1f;opacity:0;pointer-events:none;transition:opacity .25s}
 #topbar.show{opacity:1}
+#tbB{position:absolute;left:6px;bottom:4px;color:#fff;pointer-events:none;opacity:0;transition:opacity .2s}#topbar.show #tbB.v{pointer-events:auto;opacity:1}
 #topbar span{transform:translateY(6px);transition:transform .3s cubic-bezier(.32,.72,0,1);max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#topbar.show span{transform:none}
 .gear{width:36px;height:36px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;font-size:18px;color:#fff}
 .hs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -222,7 +223,7 @@ body.drag #full{transition:none!important}
 <symbol id="i-headph" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="13.5" width="5" height="7.5" rx="2" fill="currentColor"/><rect x="16" y="13.5" width="5" height="7.5" rx="2" fill="currentColor"/></symbol>
 <symbol id="i-party" viewBox="0 0 24 24"><path d="M3 21l5-13 8 8z" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 3v2M19 5l-1.5 1.5M21 10h-2"/></g><circle cx="17" cy="9" r="1.2" fill="currentColor"/></symbol>
 </defs></svg>
-<div id="topbar"><span id="tbT"></span></div>
+<div id="topbar"><button id="tbB" class="ib" onclick="back()" aria-label="Nazad"><svg class="ic lg"><use href="#i-back"/></svg></button><span id="tbT"></span></div>
 <div id="app"></div>
 <label id="hap" style="position:fixed;left:-200px;top:0;opacity:0"><input type="checkbox" switch tabindex="-1"></label>
 
@@ -285,7 +286,7 @@ const enc=encodeURIComponent;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function dec(s){const t=document.createElement('textarea');t.innerHTML=s;return t.value}
 function shuf(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const thumb=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -449,7 +450,7 @@ function playAt(i){while(i<P.queue.length&&isDis(P.queue[i]))i++;const id=P.queu
   const s=keep(S(id)||{id,title:'YouTube pesma',artist:''});
   D.recent=[id,...D.recent.filter(x=>x!==id)].slice(0,30);D.plays[id]=(D.plays[id]||0)+1;save();
   loadFor(s);
-  setMS(s);updMini();updFull();if(['home','list','search'].includes(V.n))render();
+  setMS(s);updMini();updFull();markPlaying();
   cover(id).then(()=>{if(curId()===id)loadLyrics(id)});if(s.cover!==undefined)loadLyrics(id);
   const nx=P.queue[i+1];if(nx)setTimeout(()=>cover(nx),1500);
   clearTimeout(WD);WD=setTimeout(()=>{if(!UNLOCKED&&ytReady){const st=yt.getPlayerState();if(st!==1&&st!==3){REVEAL=true;openFull();toast('Tapni na video da krene (samo prvi put)',4500)}}},3000)}
@@ -472,7 +473,7 @@ function toggleShuffle(){P.shuffle=!P.shuffle;const cur=curId();
 function toggleRepeat(){P.repeat=(P.repeat+1)%3;updFull();toast(['Ponavljanje isključeno','Ponavljam listu','Ponavljam pesmu'][P.repeat])}
 function enqueue(id){keep(S(id));if(P.i<0)playList([id]);else{P.queue.splice(P.i+1,0,id);toast('Sledeće na redu');updFull()}closeSheet()}
 function setMS(s){if(!('mediaSession'in navigator))return;try{
-  navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:s.artist,album:'Vibefy',artwork:[{src:art(s.id),sizes:s.cover?'600x600':'480x360',type:'image/jpeg'}]});
+  navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:s.artist,album:'Vibefy',artwork:[{src:art(s.id),sizes:s.cover?'600x600':'320x180',type:'image/jpeg'}]});
   [['play',()=>yt.playVideo()],['pause',()=>yt.pauseVideo()],['nexttrack',()=>next()],['previoustrack',()=>prev()]].forEach(([a,f])=>navigator.mediaSession.setActionHandler(a,f))}catch(e){}}
 setInterval(()=>{if(!ytReady||P.i<0||!yt.getDuration)return;const d=yt.getDuration()||0,t=yt.getCurrentTime()||0,p=d?t/d:0;
   $('#mBar').style.width=(p*100)+'%';if(FULL&&!SEEKING){$('#seek').value=p*1000;$('#seek').style.setProperty('--p',(p*100)+'%');$('#tC').textContent=fmt(t);$('#tD').textContent=fmt(d)}tickLyr(t)},400);
@@ -530,8 +531,8 @@ function placeYT(){const w=$('#ytwrap');
   if(FULL&&REVEAL){const r=$('#artWrap').getBoundingClientRect();Object.assign(w.style,{left:(r.left+8)+'px',top:r.top+'px',width:(r.width-16)+'px',height:(r.width-16)+'px',opacity:1,pointerEvents:'auto'})}
   else Object.assign(w.style,{left:'0px',top:'0px',width:'2px',height:'2px',opacity:'.01',pointerEvents:'none'})}
 addEventListener('resize',placeYT);$('#full').addEventListener('scroll',()=>{if(REVEAL)placeYT()});
-function openFull(){if(P.i<0)return;FULL=true;$('#full').scrollTop=0;updFull();LYRI=-1;drawLyr();$('#full').classList.add('open');setTimeout(placeYT,450)}
-function closeFull(){FULL=false;$('#full').classList.remove('open');placeYT()}
+function openFull(){if(P.i<0)return;FULL=true;$('#full').scrollTop=0;updFull();LYRI=-1;drawLyr();$('#full').classList.add('open');setTimeout(placeYT,450);hSync()}
+function closeFull(){FULL=false;$('#full').classList.remove('open');placeYT();hSync()}
 function animNext(){if(FULL&&hasNext()){setTrack(0,true,-66.6667);setTimeout(()=>next(),230)}else next()}
 function animPrev(){if(FULL&&ytReady&&yt.getCurrentTime()<=3&&hasPrev()){setTrack(0,true,0);setTimeout(()=>prevSong(),230)}else prev()}
 function setHeart(b,on){const u=b.querySelector('use');if(!u){b.innerHTML=HEART(on);return}u.setAttribute('href','#i-'+(on?'heartf':'heart'))}
@@ -548,17 +549,19 @@ function updFull(){if(P.i<0||!curId())return;const id=curId(),s=S(id);
   const lk=D.liked.includes(id);setHeart($('#fL'),lk);$('#fL').classList.toggle('on',lk);$('#fD').classList.toggle('bad',isDis(id));
   $('#bSh').classList.toggle('on',P.shuffle);$('#bRp').classList.toggle('on',P.repeat>0);$('#bRp').classList.toggle('r1',P.repeat===2);updPlayIcons()}
 
+function markPlaying(){const c=curId();document.querySelectorAll('#app [data-lp]').forEach(el=>{const on=el.dataset.lp.split('|')[0]===c;el.classList.toggle('playing',on);const t=el.querySelector('.t');if(!t)return;const e=t.querySelector('.eq');if(on&&!e)t.insertAdjacentHTML('afterbegin',EQ);else if(!on&&e)e.remove()})}
 /* ---------- Navigacija ---------- */
 let LASTF=null,V={n:'home',a:null},STACK=[],LISTS={},RESULTS=[],LASTQ='',SEARCHING=false,MIX=null,BUSY=false;
 function go(n,a){STACK.push({...V,y:scrollY});V={n,a};render('push');scrollTo(0,0)}
-function back(){const p=STACK.pop()||{n:'home',a:null};V={n:p.n,a:p.a};render('pop2');scrollTo(0,p.y||0)}
+function back(pop){const p=STACK.pop()||{n:'home',a:null};V={n:p.n,a:p.a};render(pop?'vin':'pop2');scrollTo(0,p.y||0)}
 function tab(n){if(V.n===n&&!STACK.length){scrollTo({top:0,behavior:'smooth'});return}haptic();STACK=[];V={n,a:null};render('vin');scrollTo(0,0)}
 function render(anim){let h='';
   if(V.n==='home')h=homeV();else if(V.n==='search')h=searchV();else if(V.n==='lib')h=libV();else if(V.n==='list')h=listV(V.a);else if(V.n==='settings')h=setV();else if(V.n==='artist')h=artistV(V.a);else if(V.n==='album')h=albumV(V.a);
-  const A=$('#app');A.innerHTML=h;A.classList.remove('vin','push','pop2');if(anim){void A.offsetWidth;A.classList.add(anim===1?'vin':anim);if(anim!=='vin'&&anim!==1)A.classList.add('vin')}
+  const A=$('#app'),hsx=anim?null:[...A.querySelectorAll('.hs')].map(e=>e.scrollLeft);A.innerHTML=h;
+  if(hsx){A.querySelectorAll('.hs').forEach((e,k)=>{if(hsx[k])e.scrollLeft=hsx[k]});A.querySelectorAll('img.fade').forEach(i=>i.classList.add('ld'))}A.classList.remove('vin','push','pop2');if(anim){void A.offsetWidth;A.classList.add(anim===1?'vin':anim);if(anim!=='vin'&&anim!==1)A.classList.add('vin')}
   $('#tbT').textContent=($('#app h1')?.textContent)||'';onScroll();if(V.n==='home')afterHome()
   const t=['list','settings','artist','album'].includes(V.n)?(STACK[0]?.n||'home'):V.n;
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));updMini()}
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#tbB').classList.toggle('v',['list','settings','artist','album'].includes(V.n));updMini();hSync()}
 
 function rows(ids,ctx){ids=ids.filter(id=>S(id)&&!isDis(id));LISTS[ctx]=ids;warm(ids);return ids.map((id,i)=>{const s=S(id),lk=D.liked.includes(id);
   const cur=curId()===id;
@@ -737,8 +740,8 @@ function delPl(id){const p=D.playlists.find(x=>x.id===id);if(confirm(`Obrisati p
 function addToPl(pid,id){const p=D.playlists.find(x=>x.id===pid);keep(S(id));if(!p.songs.includes(id))p.songs.push(id);save();closeSheet();toast('Dodato u „'+p.name+'"');render()}
 function rmFromPl(pid,id){const p=D.playlists.find(x=>x.id===pid);p.songs=p.songs.filter(x=>x!==id);save();closeSheet();render()}
 function tagV(id,k,el){const s=keep(S(id));s.vibes=s.vibes.includes(k)?s.vibes.filter(x=>x!==k):[...s.vibes,k];save();el.classList.toggle('on')}
-function sheet(h){$('#sheet .box').innerHTML='<div class="grab"></div>'+h;$('#sheet .box').scrollTop=0;$('#sheet').classList.add('open')}
-function closeSheet(){$('#sheet').classList.remove('open')}
+function sheet(h){$('#sheet .box').innerHTML='<div class="grab"></div>'+h;$('#sheet .box').scrollTop=0;$('#sheet').classList.add('open');hSync()}
+function closeSheet(){$('#sheet').classList.remove('open');hSync()}
 function menu(id,ctx){if(!id)return;const s=S(id),lk=D.liked.includes(id),vib=D.songs[id]?.vibes||[];ctx=ctx||'';
   sheet(`<div class="song"><img src="${art(id)}"><div class="meta"><div class="t">${esc(s.itT||s.title)}</div><div class="s">${esc(s.itA||s.artist)}</div></div></div>
   <button class="opt" onclick="like('${id}');closeSheet()">${lk?I('heartoff')+'Ukloni iz Omiljenih':I('heartf','grn')+'Sviđa mi se (+ preporuke)'}</button>
@@ -799,6 +802,21 @@ dragDown($('#sheet .box'),()=>$('#sheet').classList.contains('open')&&$('#sheet 
 const BRAVE_LINK='brave://open-url?url='+location.origin+location.pathname;
 function copyBrave(){haptic();navigator.clipboard.writeText(BRAVE_LINK).then(()=>toast('Kopirano ✓ — nalepi u Prečice')).catch(()=>prompt('Kopiraj ovaj link:',BRAVE_LINK))}
 if(navigator.standalone)setTimeout(()=>toast('Ovako nema blokiranja reklama ni zvuka u pozadini. Otvori Vibefy preko Brave ikonice (vidi Podešavanja).',7000),1500);
+
+/* ---------- Swipe nazad (ivica ekrana) ostaje u aplikaciji ---------- */
+try{history.scrollRestoration='manual'}catch(e){}
+let HD=0,HIGN=0,HPOP=false;
+const sheetOpen=()=>$('#sheet').classList.contains('open');
+function wantDepth(){const root=STACK.length?STACK[0].n:V.n;return 1+(root!=='home'?1:0)+STACK.length+(FULL?1:0)+(sheetOpen()?1:0)}
+function hSync(){if(HPOP||HIGN||typeof V==='undefined')return;const w=wantDepth();
+  try{if(w>HD){while(HD<w){HD++;history.pushState({vf:HD},'')}}else if(w<HD){HIGN=1;const d=w-HD;HD=w;history.go(d)}}catch(e){}}
+function appBack(){if(sheetOpen())closeSheet();else if(FULL)closeFull();else if(STACK.length)back(true);else if(V.n!=='home'){STACK=[];V={n:'home',a:null};render('vin');scrollTo(0,0)}}
+addEventListener('popstate',e=>{const d=(e.state&&e.state.vf)|0;
+  if(HIGN){HIGN=0;HD=d;hSync();return}
+  if(d>HD){HIGN=1;history.go(HD-d);return}
+  HPOP=true;let n=HD-d;HD=d;try{while(n-->0)appBack()}finally{HPOP=false}hSync()});
+try{history.replaceState({vf:0},'')}catch(e){}
+['touchend','click'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(hSync),true));
 
 render();
 </script>
