@@ -171,10 +171,15 @@ const label=s=>`${s.itA||s.artist} - ${s.itT||s.title}`;
 /* ---------- Omot albuma (iTunes) ---------- */
 const COVQ={};
 async function cover(id){const s=S(id);if(!s||s.cover!==undefined||COVQ[id])return;COVQ[id]=1;
-  try{const r=await fetch('https://itunes.apple.com/search?entity=song&limit=5&term='+enc(s.artist+' '+s.title));const j=await r.json();
-    const a=norm(s.artist),t=norm(s.title);
-    const it=(j.results||[]).find(x=>{const xa=norm(x.artistName),xt=norm(x.trackName);
-      const artistOk=a&&(xa.includes(a.split(' ')[0])||a.includes(xa.split(' ')[0]));const titleOk=t&&(xt.includes(t.split(' ')[0])||t.includes(xt.split(' ')[0]));return artistOk&&titleOk});
+  try{const r=await fetch('https://itunes.apple.com/search?entity=song&limit=10&term='+enc(s.artist+' '+s.title.replace(/\s*[\(\[]?\b(ft|feat|featuring)\b\.?.*$/i,'')));const j=await r.json();
+    const a=norm(s.artist),t=norm(s.title.replace(/\s*[\(\[]?\b(ft|feat|featuring)\b\.?.*$/i,''));
+    const VER=/\b(remix|version|versión|live|acoustic|urbana|mix|edit|instrumental|karaoke|cover|sped|slowed)(?![a-z])/i;
+    let best=null,bs=0;
+    for(const x of(j.results||[])){const xa=norm(x.artistName),full=x.trackName||'',xt=norm(full.replace(/\s*[\(\[].*$/,''));
+      const artistOk=a&&(xa.includes(a.split(' ')[0])||a.includes(xa.split(' ')[0]));if(!artistOk||!t)continue;
+      let sc=xt===t?3:(xt.startsWith(t)||t.startsWith(xt))?2:(xt.includes(t.split(' ')[0])?1:0);if(!sc)continue;
+      if(VER.test(full)&&!VER.test(s.title))sc-=2.5;if(sc>bs){bs=sc;best=x}}
+    const it=bs>0?best:null;
     s.cover=it?it.artworkUrl100.replace(/\d+x\d+bb/,'600x600bb'):null;if(it){s.itA=it.artistName;s.itT=it.trackName}
     if(D.songs[id])save();
   }catch(e){delete COVQ[id];return}
