@@ -318,7 +318,7 @@ const DEF_SET={yt:'',gemini:'',model:'gemini-flash-latest'};
 function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!d||typeof d.songs!=='object')d={songs:{}};
   d.plays=d.plays||{};d.skips=d.skips||{};d.daily=d.daily||null;d.bec=d.bec||null;d.artists=d.artists||{};d.liked=d.liked||[];d.disliked=d.disliked||[];d.playlists=d.playlists||[];d.recent=d.recent||[];d.recs=d.recs||[];
-  d.settings=Object.assign({},DEF_SET,d.settings||{});if(d.settings.model==='gemini-2.5-flash')d.settings.model=DEF_SET.model;return d}
+  d.settings=Object.assign({},DEF_SET,d.settings||{});if(!d.r23){d.recs=[];d.bec=null;d.daily=null;d.r23=1}if(d.settings.model==='gemini-2.5-flash')d.settings.model=DEF_SET.model;return d}
 let D=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Greška pri čuvanju')}}
 let TMP={};
@@ -330,10 +330,11 @@ function mk(id,raw,channel){const c=clean(raw);let artist=(channel||'').replace(
   const m=c.match(/^(.+?)\s+[-–—]\s+(.+)$/);if(m){artist=m[1].trim();title=m[2].trim()}
   return{id,title:title||raw,artist,vibes:[],topic:/-\s*Topic$/i.test(channel||''),aud:/\baudio\b/i.test(raw),vid:isVid(raw)}}
 function isVid(raw){return/(official\s*(music\s*)?video|music\s*video|video\s*clip|videoclip|\bmv\b|\(video\)|\[video\]|\bspot\b|lyric\s*video|visualizer)/i.test(raw||'')}
+const MIXRX=/(\bmix\b|mixtape|playlist|compilation|full album|\bhours?\b|\b\d+\s*h\b|non-?stop|\btop\s*\d+|best of|megamix|mashup|medley|\d+\s*songs|\bhits\b)/i;
 const aScore=s=>(s.topic?3:0)+(s.aud?2:0)-(s.vid?3:0);
 /* od više YouTube rezultata izaberi audio verziju iste pesme */
 function pickAudio(want,list){const t=norm((want.title||'').replace(FT,'')).split(' ')[0],a=norm(want.artist).split(' ')[0];
-  const ok=list.filter(c=>{const h=norm(c.title+' '+c.artist);return(!t||h.includes(t))&&(!a||h.includes(a))});const L=ok.length?ok:list.slice(0,1);
+  const ok=list.filter(c=>{const h=norm(c.title+' '+c.artist);return(!t||h.includes(t))&&(!a||h.includes(a))});const L=ok.filter(c=>!MIXRX.test(c.title));if(!L.length)return null;
   let best=null,bs=-99;for(const c of L){const sc=aScore(c);if(sc>bs){bs=sc;best=c}}return best}
 async function findAudio(want){return pickAudio(want,await ytSearch(`${want.artist} ${(want.title||'').replace(FT,'')} audio`,6))}
 const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#1f1f1f"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="63" font-size="38" text-anchor="middle" fill="#777">♪</text></svg>');
@@ -344,12 +345,12 @@ const label=s=>`${s.itA||s.artist} - ${s.itT||s.title}`;
 const COVQ={};
 const FT=/\s*[\(\[]?\b(ft|feat|featuring)\b\.?.*$/i;
 const VER=/\b(remix|version|versión|live|acoustic|urbana|mix|edit|instrumental|karaoke|cover|sped|slowed)(?![a-z])/i;
-function pickIt(s,list){const a=norm(s.artist),t=norm(s.title.replace(FT,''));let best=null,bs=0;
-  for(const x of(list||[])){const xa=norm(x.artistName),full=x.trackName||'',xt=norm(full.replace(/\s*[\(\[].*$/,''));
+function pickIt(s,list,min=0){const a=norm(s.artist).replace(/^the /,''),t=norm(s.title.replace(FT,''));let best=null,bs=0;
+  for(const x of(list||[])){const xa=norm(x.artistName).replace(/^the /,''),full=x.trackName||'',xt=norm(full.replace(/\s*[\(\[].*$/,''));
     const artistOk=a&&xa&&(xa.includes(a.split(' ')[0])||a.includes(xa.split(' ')[0]));if(!artistOk||!t)continue;
     let sc=xt===t?3:(xt.startsWith(t)||t.startsWith(xt))?2:(xt.includes(t.split(' ')[0])?1:0);if(!sc)continue;
     if(VER.test(full)&&!VER.test(s.title))sc-=2.5;if(sc>bs){bs=sc;best=x}}
-  return bs>0?best:null}
+  return bs>min?best:null}
 function applyIt(s,it){s.cover=it?it.artworkUrl100.replace(/\d+x\d+bb/,'600x600bb'):null;if(it){s.itA=it.artistName;s.itT=it.trackName;s.itId=it.trackId}}
 async function itSearch(term,limit=25){const r=await fetch(`https://itunes.apple.com/search?entity=song&limit=${limit}&term=`+enc(term));return(await r.json()).results||[]}
 async function cover(id){const s=S(id);if(!s||s.cover!==undefined||COVQ[id])return;COVQ[id]=1;
@@ -392,33 +393,44 @@ async function ytSearch(q,max=15,dur){const k=D.settings.yt;if(!k)throw new Erro
 async function fromLink(id){if(S(id))return S(id);
   try{const r=await fetch('https://noembed.com/embed?url='+enc('https://www.youtube.com/watch?v='+id));const j=await r.json();if(j.title)return mk(id,j.title,j.author_name)}catch(e){}
   return{id,title:'YouTube pesma',artist:id,vibes:[]}}
-async function gemini(prompt){const s=D.settings;
+async function gemini(prompt,temp=1){const s=D.settings;
   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${enc(s.model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':s.gemini},
-    body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:1}})});
+    body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:temp}})});
   const j=await r.json();if(j.error)throw new Error(j.error.message);
   return JSON.parse(j.candidates[0].content.parts.map(p=>p.text).join(''))}
 const avoidTxt=()=>{const bad=D.disliked.slice(0,30).map(id=>D.songs[id]).filter(Boolean).map(label);return bad.length?`\nKorisniku se NE sviđaju ove pesme — nemoj njih ni pesme slične njima:\n${bad.join('\n')}\n`:''};
 const topTxt=()=>{const t=Object.entries(D.plays).filter(([id])=>D.songs[id]&&!isDis(id)).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([id])=>label(D.songs[id]));return t.length?`\nNajviše sluša (često pušta):\n${t.join('\n')}\n`:''};
 const skipTxt=()=>{const t=Object.entries(D.skips).filter(([id,n])=>n>=2&&D.songs[id]&&!D.liked.includes(id)&&!isDis(id)).slice(0,10).map(([id])=>label(D.songs[id]));return t.length?`\nOve pesme često preskače posle par sekundi — izbegavaj sličan stil:\n${t.join('\n')}\n`:''};
-async function resolve(list,max){const res=await Promise.allSettled(list.map(x=>findAudio(x)));
-  const seen=new Set(),out=[];for(const r of res){const s=r.status==='fulfilled'&&r.value;if(s&&!seen.has(s.id)&&!isDis(s.id)){seen.add(s.id);out.push(s)}if(out.length>=max)break}return out}
+const skey=s=>norm((s.itA||s.artist)+' '+String(s.itT||s.title).replace(FT,''));
+/* AI predlog važi samo ako pesma postoji u muzičkom katalogu (iTunes) */
+async function verify(x){if(!x||!x.artist||!x.title)return null;let list;
+  try{list=await itSearch(x.artist+' '+String(x.title).replace(FT,''),8)}catch(e){return{u:1,artist:String(x.artist),title:String(x.title)}}
+  const it=pickIt({artist:String(x.artist),title:String(x.title)},list,1.5);return it?S(itSong(it)):null}
+async function resolve(list,max){const out=[],seen=new Set([...D.liked,...D.disliked].map(S).filter(Boolean).map(skey));
+  for(let i=0;i<list.length&&out.length<max;i+=4){if(i)await sleep(250);
+    const res=await Promise.allSettled(list.slice(i,i+4).map(verify));
+    for(const r of res){let s=r.status==='fulfilled'&&r.value;if(s&&s.u){try{s=await findAudio(s)}catch(e){s=null}}
+      if(!s||isDis(s.id))continue;const k=skey(s);if(seen.has(s.id)||seen.has(k))continue;seen.add(s.id);seen.add(k);out.push(s);if(out.length>=max)break}}
+  return out}
+const HITS=`\nPRAVILA: predlaži ISKLJUČIVO stvarne, opšte poznate pesme — hitove koje većina ljudi zna (top liste, desetine miliona slušanja na Spotify-u i YouTube-u) od poznatih izvođača. Bez izmišljenih pesama i izvođača, bez nepoznatih/underground izvođača, bez remiksa, miksova, kompilacija, obrada i live verzija. Napiši tačan originalni naziv pesme i izvođača kao na Spotify-u.\n`;
 async function aiSongs(v,need,mine){
   const taste=[...new Set([...D.liked,...mine])].slice(0,20).map(id=>D.songs[id]).filter(Boolean).map(label);
-  const prompt=`Ti si muzički kurator. Predloži ${need+2} pesama za vibe "${VIBES[v].n}" (${VIBES[v].d}).`+
-    (taste.length?` Korisnik voli ove pesme — prati njegov ukus, ali ih ne ponavljaj:\n${taste.join('\n')}\n`:' Mešaj poznate hitove i manje poznate pesme.\n')+topTxt()+avoidTxt()+skipTxt()+
+  const prompt=`Ti si muzički kurator. Predloži ${need+6} poznatih hitova za vibe "${VIBES[v].n}" (${VIBES[v].d}).`+
+    (taste.length?` Korisnik voli ove pesme — prati njegov ukus, ali ih ne ponavljaj:\n${taste.join('\n')}\n`:'\n')+HITS+topTxt()+avoidTxt()+skipTxt()+
     `Vrati samo JSON niz objekata oblika {"artist":"...","title":"..."}.`;
-  const arr=await gemini(prompt);return resolve((Array.isArray(arr)?arr:(arr.songs||[])).slice(0,need+2),need)}
+  const arr=await gemini(prompt,.6);return resolve((Array.isArray(arr)?arr:(arr.songs||[])).slice(0,need+6),need)}
 /* preporuke slične datim pesmama */
 async function recommend(seedIds,n){const seeds=seedIds.map(id=>S(id)).filter(Boolean);if(!seeds.length||!D.settings.yt)return[];
   const known=new Set([...seedIds,...D.liked,...D.disliked]);let out=[];
   if(D.settings.gemini){try{
     const prompt=`Ti si muzički kurator. Korisniku se sviđaju ove pesme:\n${seeds.map(label).join('\n')}\n`+
       (D.liked.length>seeds.length?`Ostale omiljene pesme: ${D.liked.filter(x=>!seedIds.includes(x)).slice(0,15).map(id=>D.songs[id]).filter(Boolean).map(label).join('; ')}\n`:'')+topTxt()+avoidTxt()+skipTxt()+
-      `Predloži ${n+2} drugih pesama vrlo sličnog zvuka i atmosfere (ne iste pesme). Vrati samo JSON niz objekata {"artist":"...","title":"..."}.`;
-    const arr=await gemini(prompt);out=await resolve((Array.isArray(arr)?arr:(arr.songs||[])).slice(0,n+2),n+2)}catch(e){console.warn(e)}}
-  if(out.length<n){try{const s=seeds[Math.random()*seeds.length|0];out=out.concat(await (await ytSearch((s.itA||s.artist)+' audio',n+8,'medium')).filter(x=>!x.vid))}catch(e){toast('Greška: '+e.message,4000)}}
-  const seen=new Set(),res=[];for(const s of out){if(known.has(s.id)||seen.has(s.id))continue;seen.add(s.id);res.push(s);if(res.length>=n)break}
+      `Predloži ${n+5} drugih poznatih pesama vrlo sličnog zvuka i atmosfere (ne iste pesme).`+HITS+`Vrati samo JSON niz objekata {"artist":"...","title":"..."}.`;
+    const arr=await gemini(prompt,.6);out=await resolve((Array.isArray(arr)?arr:(arr.songs||[])).slice(0,n+5),n+2)}catch(e){console.warn(e)}}
+  if(out.length<n){try{const s=seeds[Math.random()*seeds.length|0];out=out.concat(await (await ytSearch((s.itA||s.artist)+' audio',n+8,'medium')).filter(okTrack))}catch(e){toast('Greška: '+e.message,4000)}}
+  const kk=new Set([...seedIds,...D.liked,...D.disliked].map(S).filter(Boolean).map(skey)),seen=new Set(),res=[];for(const s of out){const k=skey(s);if(known.has(s.id)||seen.has(s.id)||kk.has(k)||seen.has(k))continue;seen.add(s.id);seen.add(k);res.push(s);if(res.length>=n)break}
   return res}
+const okTrack=x=>!x.vid&&!MIXRX.test(x.title)&&(x.topic||x.aud);
 let RBUSY=false;
 async function similarTo(id,play){if(!id)return;if(!D.settings.yt){toast('Za preporuke dodaj YouTube ključ u Podešavanjima',4000);return}
   if(RBUSY){toast('Već tražim preporuke…');return}RBUSY=true;if(play)toast('Tražim slične pesme…',15000);
@@ -722,7 +734,7 @@ async function vibeMix(v){const vb=VIBES[v];if(BUSY)return;
   try{const need=14-mine.length;let fresh=[];
     if(D.settings.yt){
       if(D.settings.gemini){try{fresh=await aiSongs(v,need,mine)}catch(e){console.warn(e);toast('AI nije uspeo, koristim YouTube pretragu')}}
-      if(fresh.length<need){try{fresh=fresh.concat((await ytSearch(vb.q+' '+['hits','2026','best','mix'][Math.random()*4|0]+' audio',need+10,'medium')).filter(x=>!x.vid))}catch(e){toast('Greška: '+e.message,4000)}}}
+      if(fresh.length<need){try{fresh=fresh.concat((await ytSearch(vb.q+' official audio',need+15,'medium')).filter(okTrack))}catch(e){toast('Greška: '+e.message,4000)}}}
     const seen=new Set(mine),add=[];
     for(const s of fresh){if(seen.has(s.id)||isDis(s.id))continue;seen.add(s.id);if(!D.songs[s.id])TMP[s.id]=s;add.push(s.id);if(add.length>=need)break}
     const ids=shuf([...mine,...add]);
