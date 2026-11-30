@@ -762,7 +762,7 @@ function histQ(q){const i=$('#q');if(i)i.value=q;doSearch({preventDefault(){}})}
 function histPlay(id){addHist({id});playList([id]);drawSearch()}
 /* pretraga po muzici (audio verzije + iTunes katalog za omote) */
 async function audioSearch(q){try{const r=await dz('search?limit=25&q='+enc(q));const seen=new Set(),L=[];
-    for(const t of r.data||[]){if(t.readable===false)continue;const id=dzSong(t);if(seen.has(id))continue;seen.add(id);L.push(S(id))}if(L.length)return L.slice(0,20)}catch(e){console.warn(e)}
+    for(const t of r.data||[]){if(t.readable===false)continue;const id=dzSong(t);if(seen.has(id))continue;seen.add(id);L.push(S(id))}if(L.length){const nq=norm(q),top=x=>nq.includes(norm(mainArtist(x.itA||x.artist)))?0:1;return L.map((x,k)=>[x,k]).sort((a,b)=>top(a[0])-top(b[0])||a[1]-b[1]).map(x=>x[0]).slice(0,20)}}catch(e){console.warn(e)}
   return ytAudioSearch(q)}
 async function ytAudioSearch(q){const[ys,its]=await Promise.all([ytSearch(q,20),itSearch(q).catch(()=>[])]);
   for(const s of ys){const k=S(s.id);if(k&&k.cover!==undefined){Object.assign(s,{cover:k.cover,itA:k.itA,itT:k.itT,itId:k.itId});continue}const it=pickIt(s,its);if(it)applyIt(s,it)}
